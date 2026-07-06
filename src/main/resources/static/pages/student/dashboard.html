@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard — CampusSync</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--p:#6366f1;--pd:#4f46e5;--pl:#818cf8;--sec:#14b8a6;--d:#ef4444;--ok:#22c55e;--w:#f97316;--inf:#3b82f6;--bg:#0f0f1a;--c:rgba(255,255,255,.04);--c2:rgba(255,255,255,.07);--g:rgba(255,255,255,.05);--inp:rgba(255,255,255,.07);--tx:#f1f5f9;--mt:#94a3b8;--sb:#64748b;--br:rgba(255,255,255,.09);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(20,184,166,.08) 0%,transparent 50%);pointer-events:none;z-index:0;}
+aside{position:fixed;top:0;left:0;width:260px;height:100vh;background:rgba(15,15,26,.97);backdrop-filter:blur(20px);border-right:1px solid var(--br);display:flex;flex-direction:column;z-index:1000;overflow-y:auto;}
+.sbl{display:flex;align-items:center;gap:.75rem;padding:1.2rem 1rem;border-bottom:1px solid var(--br);}
+.lbx{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--sec));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.4);}
+.lnm{font-weight:700;font-size:.95rem;}.lsb{font-size:.65rem;color:var(--sb);}
+nav{flex:1;padding:.65rem;}
+.nl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--sb);padding:.6rem .7rem .2rem;}
+a.ni{display:flex;align-items:center;gap:.6rem;padding:.52rem .7rem;border-radius:8px;cursor:pointer;color:var(--mt);font-size:.82rem;font-weight:500;transition:all .2s;margin-bottom:2px;text-decoration:none;}
+a.ni:hover{background:var(--g);color:var(--tx);}
+a.ni.on{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.sft{padding:.8rem;border-top:1px solid var(--br);}
+.sfu{display:flex;align-items:center;gap:.6rem;padding:.4rem;border-radius:8px;margin-bottom:.5rem;}
+.av{border-radius:50%;background:linear-gradient(135deg,var(--p),var(--sec));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;width:32px;height:32px;font-size:.78rem;}
+.un{font-size:.78rem;font-weight:600;}.ur{font-size:.65rem;color:var(--sb);}
+.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+.tbar{position:sticky;top:0;height:64px;background:rgba(15,15,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--br);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;z-index:900;}
+.tbt{font-size:1.05rem;font-weight:600;flex:1;}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--br);background:var(--g);color:var(--mt);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;font-size:1rem;}
+.ib:hover{background:var(--c2);color:var(--tx);}
+.nbc{position:absolute;top:-4px;right:-4px;background:var(--d);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.ct{flex:1;padding:1.5rem;}
+.ph{margin-bottom:1.5rem;}.ph h1{font-size:1.5rem;font-weight:700;}.ph p{color:var(--mt);font-size:.85rem;margin-top:.2rem;}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.sc{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.1rem;transition:all .2s;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.c1::before{background:linear-gradient(90deg,var(--p),var(--pl));}
+.sc.c2::before{background:linear-gradient(90deg,var(--ok),#4ade80);}
+.sc.c3::before{background:linear-gradient(90deg,var(--w),#fbbf24);}
+.sc.c4::before{background:linear-gradient(90deg,var(--inf),#60a5fa);}
+.sc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.3);}
+.si{position:absolute;top:.9rem;right:.9rem;font-size:1.5rem;opacity:.14;}
+.sl{font-size:.68rem;color:var(--sb);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.sv{font-size:1.85rem;font-weight:800;margin:.2rem 0;}
+.card{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.2rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.ct2{font-weight:600;font-size:.95rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.mt2{margin-top:1.2rem;}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .85rem;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;outline:none;text-decoration:none;font-family:'Inter',sans-serif;}
+.bsm{padding:.28rem .6rem;font-size:.73rem;}
+.bp{background:var(--p);color:#fff;}.bp:hover{background:var(--pd);}
+.bss{background:var(--g);border:1px solid var(--br);color:var(--tx);}.bss:hover{background:var(--c2);}
+.bok{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#4ade80;}
+.bwn{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);color:#fbbf24;}
+.bdn{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171;}
+.wf{width:100%;justify-content:center;}
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;}
+.dok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.2);}
+.dwn{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.2);}
+.ddn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.2);}
+.din{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
+.dmt{background:rgba(100,116,139,.15);color:var(--mt);border:1px solid rgba(100,116,139,.2);}
+.dpr{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.prog{height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin:.5rem 0;}
+.progb{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--p),var(--pl));transition:width .6s ease;}
+.tl{position:relative;padding-left:1.2rem;}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:0;width:2px;background:linear-gradient(180deg,var(--p),transparent);}
+.tli{position:relative;padding-bottom:1rem;padding-left:.8rem;}
+.tli::before{content:'';position:absolute;left:-9px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--p);box-shadow:0 0 0 3px rgba(99,102,241,.2);}
+.tlt{font-size:.68rem;color:var(--sb);}
+.tln{font-size:.83rem;font-weight:600;color:var(--tx);}
+.tld{font-size:.78rem;color:var(--mt);}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.ov.show{opacity:1;pointer-events:all;}
+.modal{background:#1a1a2e;border:1px solid var(--br);border-radius:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;transform:scale(.95) translateY(10px);transition:transform .2s;}
+.ov.show .modal{transform:scale(1) translateY(0);}
+.mh{display:flex;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--br);}
+.mht{font-weight:700;font-size:.95rem;flex:1;}
+.mx{width:26px;height:26px;border-radius:6px;background:var(--g);border:1px solid var(--br);color:var(--mt);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s;}
+.mx:hover{background:rgba(239,68,68,.15);color:var(--d);}
+.mb{padding:1.4rem;}
+.mft{padding:.8rem 1.4rem;border-top:1px solid var(--br);display:flex;justify-content:flex-end;gap:.6rem;}
+.fg{margin-bottom:.9rem;}
+.fl{display:block;font-size:.73rem;font-weight:600;color:var(--mt);margin-bottom:.32rem;}
+.fc{width:100%;background:var(--inp);border:1px solid var(--br);border-radius:8px;padding:.55rem .82rem;color:var(--tx);font-size:.85rem;font-family:'Inter',sans-serif;outline:none;transition:all .2s;}
+.fc:focus{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 3px rgba(99,102,241,.1);}
+.fc::placeholder{color:var(--sb);}
+select.fc{cursor:pointer;}select.fc option{background:#1a1a2e;color:var(--tx);}
+textarea.fc{resize:vertical;min-height:80px;}
+.ndd{position:absolute;top:44px;right:0;width:320px;background:#1a1a2e;border:1px solid var(--br);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:1500;display:none;max-height:420px;overflow-y:auto;}
+.ndd.show{display:block;}
+.nhd{display:flex;align-items:center;padding:.85rem 1rem;border-bottom:1px solid var(--br);font-weight:700;font-size:.88rem;}
+.nit{display:flex;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);cursor:pointer;transition:all .2s;}
+.nit:hover{background:var(--g);}
+.nio{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:rgba(99,102,241,.15);color:var(--pl);}
+.ntt{font-size:.78rem;font-weight:600;color:var(--tx);}
+.ntm{font-size:.73rem;color:var(--mt);}
+.ntme{font-size:.67rem;color:var(--sb);margin-top:2px;}
+#toasts{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;display:flex;flex-direction:column;gap:.45rem;}
+.toast{background:#1c1c2e;border:1px solid var(--br);border-radius:10px;padding:.78rem .95rem;display:flex;align-items:center;gap:.6rem;min-width:255px;max-width:350px;font-size:.83rem;box-shadow:0 8px 30px rgba(0,0,0,.55);animation:tin .3s ease;}
+.toast.s{border-left:3px solid var(--ok);}.toast.e{border-left:3px solid var(--d);}.toast.w{border-left:3px solid var(--w);}.toast.i{border-left:3px solid var(--p);}
+.tcl{cursor:pointer;color:var(--sb);margin-left:auto;}
+@keyframes tin{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+.spin{width:28px;height:28px;border:3px solid rgba(99,102,241,.2);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite;margin:auto;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fxb{display:flex;align-items:center;justify-content:space-between;}
+.fx{display:flex;align-items:center;}.gap1{gap:.5rem;}.gap2{gap:1rem;}
+.empty{color:var(--sb);text-align:center;padding:1.5rem;font-size:.83rem;}
+.alert{padding:.75rem 1rem;border-radius:10px;font-size:.83rem;margin-top:.75rem;}
+.alert-info{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);color:#60a5fa;}
+.alert-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);color:#fbbf24;}
+.alert-ok{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.25);color:#4ade80;}
+.alert-err{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171;}
+.mem-card{display:flex;align-items:center;gap:.75rem;padding:.65rem;background:var(--g);border-radius:10px;margin-bottom:.5rem;}
+.dl-item{padding:.65rem .85rem;background:var(--g);border-radius:10px;margin-bottom:.5rem;border-left:3px solid var(--w);}
+.dl-item.urgent{border-left-color:var(--d);}
+.mt-item{padding:.65rem .85rem;background:var(--g);border-radius:10px;margin-bottom:.5rem;border-left:3px solid var(--p);}
+@media(max-width:900px){aside{transform:translateX(-100%);}.main{margin-left:0;}.g2{grid-template-columns:1fr;}.sg{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sbl">
+    <div class="lbx">CS</div>
+    <div><div class="lnm">CampusSync</div><div class="lsb">Student Portal</div></div>
+  </div>
+  <nav>
+    <div class="nl">Main</div>
+    <a href="/pages/project_search.html" class="ni">
+  🔍 Search Projects
+</a>
+    <a href="#" class="ni on" onclick="showTab('dash',this)">🏠 Dashboard</a>
+    <a href="#" class="ni" onclick="showTab('team',this)">👥 My Team</a>
+    <a href="#" class="ni" onclick="showTab('project',this)">📁 My Project</a>
+    <a href="#" class="ni" onclick="showTab('files',this)">📎 Files</a>
+    <div class="nl">Schedule</div>
+    <a href="#" class="ni" onclick="showTab('deadlines',this)">⏰ Deadlines</a>
+    <a href="#" class="ni" onclick="showTab('meetings',this)">📅 Meetings</a>
+    <div class="nl">Profile</div>
+    <a href="#" class="ni" onclick="showTab('profile',this)">👤 My Profile</a>
+  </nav>
+  <div class="sft">
+    <div class="sfu">
+      <div class="av" id="sav">S</div>
+      <div><div class="un" id="snm">Student</div><div class="ur">Student</div></div>
+    </div>
+    <button class="btn bss wf" style="font-size:.76rem;padding:.36rem;" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="tbar">
+    <button class="ib" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="tbt" id="pgt">Student Dashboard</div>
+    <div class="fx gap1">
+      <div style="position:relative">
+        <button class="ib" id="nbn">🔔<span class="nbc" id="nct" style="display:none">0</span></button>
+        <div class="ndd" id="ndd">
+          <div class="nhd">Notifications<button class="btn bss bsm" style="margin-left:auto;font-size:.67rem" onclick="markRead()">Mark all read</button></div>
+          <div id="nlist"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ct">
+
+    <!-- DASHBOARD -->
+    <div id="tab-dash">
+      <div class="ph"><h1>👋 Welcome, <span id="wname">Student</span></h1><p>Here's your project overview</p></div>
+      <div class="sg">
+        <div class="sc c1"><span class="si">📁</span><div class="sl">Project Status</div><div class="sv" id="s1">—</div></div>
+        <div class="sc c2"><span class="si">📊</span><div class="sl">Progress</div><div class="sv" id="s2">0%</div>
+          <div class="prog"><div class="progb" id="pb" style="width:0%"></div></div>
+        </div>
+        <div class="sc c3"><span class="si">⏰</span><div class="sl">Pending Deadlines</div><div class="sv" id="s3">0</div></div>
+        <div class="sc c4"><span class="si">👥</span><div class="sl">Team Members</div><div class="sv" id="s4">0</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="fxb" style="margin-bottom:1rem"><div class="ct2">📁 My Project</div><button class="btn bss bsm" onclick="showTab('project')">View →</button></div>
+          <div id="proj-card"><div class="fx" style="height:80px;justify-content:center"><div class="spin"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="fxb" style="margin-bottom:1rem"><div class="ct2">⏰ Upcoming Deadlines</div><button class="btn bss bsm" onclick="showTab('deadlines')">All →</button></div>
+          <div id="dl-list"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+        </div>
+      </div>
+      <div class="g2 mt2">
+        <div class="card">
+          <div class="fxb" style="margin-bottom:1rem"><div class="ct2">👥 Team Members</div><button class="btn bss bsm" onclick="showTab('team')">Manage →</button></div>
+          <div id="mem-list"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="fxb" style="margin-bottom:1rem"><div class="ct2">📅 Upcoming Meetings</div><button class="btn bss bsm" onclick="showTab('meetings')">All →</button></div>
+          <div id="mt-list"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+        </div>
+      </div>
+      <div class="card mt2">
+        <div class="ct2" style="margin-bottom:1rem">📋 Recent Activity</div>
+        <div id="act-list"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- TEAM TAB -->
+    <div id="tab-team" style="display:none">
+      <div class="ph"><h1>👥 My Team</h1><p>Manage your project team</p></div>
+      <div id="team-content"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div>
+    </div>
+
+    <!-- PROJECT TAB -->
+    <div id="tab-project" style="display:none">
+      <div class="ph"><h1>📁 My Project</h1><p>Track and manage your project</p></div>
+      <div id="proj-content"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div>
+    </div>
+
+    <!-- FILES TAB -->
+    <div id="tab-files" style="display:none">
+      <div class="ph"><h1>📎 Project Files</h1><p>Upload and manage project documents</p></div>
+      <div class="card">
+        <div class="fxb" style="margin-bottom:1rem">
+          <div class="ct2">Uploaded Files</div>
+          <button class="btn bp bsm" onclick="openM('upm')">⬆ Upload File</button>
+        </div>
+        <div id="files-list"><div class="fx" style="height:80px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- DEADLINES TAB -->
+    <div id="tab-deadlines" style="display:none">
+      <div class="ph"><h1>⏰ Deadlines</h1><p>Track all your project deadlines</p></div>
+      <div class="card"><div id="dl-content"><div class="fx" style="height:80px;justify-content:center"><div class="spin"></div></div></div></div>
+    </div>
+
+    <!-- MEETINGS TAB -->
+    <div id="tab-meetings" style="display:none">
+      <div class="ph"><h1>📅 Meetings</h1><p>Your scheduled meetings with faculty</p></div>
+      <div class="card"><div id="mt-content"><div class="fx" style="height:80px;justify-content:center"><div class="spin"></div></div></div></div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tab-profile" style="display:none">
+      <div class="ph"><h1>👤 My Profile</h1><p>View and update your profile</p></div>
+      <div class="g2">
+        <div class="card">
+          <div class="ct2" style="margin-bottom:1rem">Personal Information</div>
+          <div id="prof-info"><div class="fx" style="height:80px;justify-content:center"><div class="spin"></div></div></div>
+        </div>
+        <div class="card">
+          <div class="ct2" style="margin-bottom:1rem">Academic Links</div>
+          <div id="prof-links"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+      <div class="card mt2">
+        <div class="ct2" style="margin-bottom:1rem">Update Profile</div>
+        <div class="g2">
+          <div class="fg"><label class="fl">Skills</label><input id="pskills" class="fc" placeholder="e.g. Java, React, MySQL"></div>
+          <div class="fg"><label class="fl">GitHub URL</label><input id="pgithub" class="fc" placeholder="https://github.com/username"></div>
+          <div class="fg"><label class="fl">LinkedIn URL</label><input id="plinked" class="fc" placeholder="https://linkedin.com/in/username"></div>
+          <div class="fg"><label class="fl">Portfolio URL</label><input id="pport" class="fc" placeholder="https://yourportfolio.com"></div>
+        </div>
+        <div class="fg"><label class="fl">Achievements</label><textarea id="pachiev" class="fc" placeholder="List your achievements…"></textarea></div>
+        <button class="btn bp" onclick="updateProfile()">💾 Save Profile</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CREATE TEAM MODAL -->
+<div class="ov" id="ctm">
+  <div class="modal">
+    <div class="mh"><div class="mht">👥 Create Team</div><button class="mx" onclick="closeM('ctm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Team Name *</label><input id="tname" class="fc" placeholder="e.g. Team Alpha"></div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('ctm')">Cancel</button><button class="btn bp" onclick="createTeam()">Create Team</button></div>
+  </div>
+</div>
+
+<!-- JOIN TEAM MODAL -->
+<div class="ov" id="jtm">
+  <div class="modal">
+    <div class="mh"><div class="mht">🔗 Join Team</div><button class="mx" onclick="closeM('jtm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Invite Code *</label><input id="icode" class="fc" placeholder="e.g. ABC12345" style="text-transform:uppercase"></div>
+      <p style="font-size:.78rem;color:var(--mt)">Ask your team leader for the invite code.</p>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('jtm')">Cancel</button><button class="btn bp" onclick="joinTeam()">Join Team</button></div>
+  </div>
+</div>
+
+<!-- CREATE PROJECT MODAL -->
+<div class="ov" id="cpm">
+  <div class="modal">
+    <div class="mh"><div class="mht">📁 Create Project</div><button class="mx" onclick="closeM('cpm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Project Title *</label><input id="ptitle" class="fc" placeholder="Project title"></div>
+      <div class="fg"><label class="fl">Description</label><textarea id="pdesc" class="fc" placeholder="Brief project description"></textarea></div>
+      <div class="fg"><label class="fl">Technology Stack</label><input id="ptech" class="fc" placeholder="e.g. Spring Boot, React, MySQL"></div>
+      <div class="fg"><label class="fl">Domain</label><input id="pdom" class="fc" placeholder="e.g. Web Development, AI/ML"></div>
+      <div class="fg"><label class="fl">Deadline</label><input type="date" id="pdl" class="fc"></div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('cpm')">Cancel</button><button class="btn bp" onclick="createProject()">Create Project</button></div>
+  </div>
+</div>
+
+<!-- UPLOAD FILE MODAL -->
+<div class="ov" id="upm">
+  <div class="modal">
+    <div class="mh"><div class="mht">⬆ Upload File</div><button class="mx" onclick="closeM('upm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">File Type *</label>
+        <select id="ftype" class="fc">
+          <option value="PDF_REPORT">PDF Report</option>
+          <option value="PRESENTATION">Presentation (PPT)</option>
+          <option value="SOURCE_CODE">Source Code (ZIP)</option>
+          <option value="IMAGE">Image</option>
+          <option value="DOCUMENTATION">Documentation</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">File *</label><input type="file" id="ffile" class="fc"></div>
+      <div class="fg"><label class="fl">Description</label><input id="fdesc" class="fc" placeholder="Brief description of this file"></div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('upm')">Cancel</button><button class="btn bp" onclick="uploadFile()">Upload</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script>
+const BASE='/api'; // relative path, works locally and hosted
+const _u=JSON.parse(localStorage.getItem('cs_user')||'null');
+const _tk=localStorage.getItem('cs_token');
+if(!_tk||!_u||_u.role!=='STUDENT'){location.href='/index.html';}
+document.getElementById('snm').textContent=_u?.name||'Student';
+document.getElementById('sav').textContent=(_u?.name||'S')[0].toUpperCase();
+document.getElementById('wname').textContent=(_u?.name||'Student').split(' ')[0];
+
+async function api(m,u,b,fd){
+  const h={'Authorization':'Bearer '+_tk};
+  if(!fd)h['Content-Type']='application/json';
+  try{const r=await fetch(BASE+u,{method:m,headers:h,body:fd?fd:(b?JSON.stringify(b):undefined)});
+    const j=await r.json();if(!r.ok){toast(j.message||'Error','e');return null;}return j;}
+  catch(e){toast('Server error','e');return null;}
+}
+const GET=u=>api('GET',u);
+const POST=(u,b)=>api('POST',u,b);
+const PATCH=(u,b)=>api('PATCH',u,b);
+const POSTFD=(u,fd)=>api('POST',u,null,fd);
+
+function toast(msg,t='i',ms=4000){
+  const c=document.getElementById('toasts');const ic={s:'✅',e:'❌',w:'⚠️',i:'ℹ️'};
+  const d=document.createElement('div');d.className='toast '+t;
+  d.innerHTML=`<span>${ic[t]}</span><span style="flex:1">${msg}</span><span class="tcl" onclick="this.parentElement.remove()">✕</span>`;
+  c.appendChild(d);setTimeout(()=>d.remove(),ms);
+}
+function ta(s){if(!s)return'-';const d=new Date(s),n=new Date(),df=Math.floor((n-d)/1000);
+  if(df<60)return'just now';if(df<3600)return Math.floor(df/60)+'m ago';
+  if(df<86400)return Math.floor(df/3600)+'h ago';return Math.floor(df/86400)+'d ago';}
+function fd2(s){if(!s)return'-';return new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function fdt(s){if(!s)return'-';return new Date(s).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function pcolor(p){if(p>=80)return'var(--ok)';if(p>=50)return'var(--inf)';if(p>=25)return'var(--w)';return'var(--d)';}
+function sbadge(s){const m={DRAFT:'dmt',SUBMITTED:'din',UNDER_REVIEW:'dwn',APPROVED:'dok',REJECTED:'ddn',REVISION_REQUESTED:'dwn',COMPLETED:'dpr'};
+  return`<span class="bdg ${m[s]||'dmt'}">${(s||'').replace(/_/g,' ')}</span>`;}
+
+function showTab(n,el){
+  ['dash','team','project','files','deadlines','meetings','profile'].forEach(t=>
+    document.getElementById('tab-'+t).style.display=t===n?'block':'none');
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('on'));
+  if(el)el.classList.add('on');
+  const titles={dash:'Student Dashboard',team:'My Team',project:'My Project',files:'Project Files',deadlines:'Deadlines',meetings:'Meetings',profile:'My Profile'};
+  document.getElementById('pgt').textContent=titles[n];
+  if(n==='team')loadTeamTab();
+  if(n==='project')loadProjectTab();
+  if(n==='files')loadFilesTab();
+  if(n==='deadlines')loadDeadlinesTab();
+  if(n==='meetings')loadMeetingsTab();
+  if(n==='profile')loadProfileTab();
+}
+function doLogout(){localStorage.clear();location.href='/index.html';}
+function openM(id){document.getElementById(id).classList.add('show');}
+function closeM(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');}));
+
+// NOTIF
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#nbn'),d=document.getElementById('ndd');
+  if(b){d.classList.toggle('show');if(d.classList.contains('show'))loadNotifs();}
+  else if(!e.target.closest('#ndd'))d.classList.remove('show');
+});
+async function loadNotifs(){
+  const r=await GET('/notifications');const l=r?.data||[];
+  const el=document.getElementById('nlist');
+  if(!l.length){el.innerHTML='<div class="empty">No notifications</div>';return;}
+  el.innerHTML=l.slice(0,12).map(n=>`<div class="nit"><div class="nio">🔔</div>
+    <div><div class="ntt">${n.title}</div><div class="ntm">${n.message}</div>
+    <div class="ntme">${ta(n.createdAt)}</div></div></div>`).join('');
+}
+async function markRead(){
+  await PATCH('/notifications/read-all');
+  document.getElementById('nct').style.display='none';loadNotifs();toast('Marked as read','s');
+}
+async function loadNC(){
+  const r=await GET('/notifications/unread-count');const c=r?.data?.count||0;
+  const el=document.getElementById('nct');el.style.display=c>0?'flex':'none';if(c>0)el.textContent=c;
+}
+
+// TEAM & PROJECT DATA
+let _team=null,_proj=null;
+
+async function loadDash(){
+  const tr=await GET('/teams/my');const teams=tr?.data||[];
+  if(!teams.length){
+    document.getElementById('s1').textContent='No Team';
+    document.getElementById('s4').textContent='0';
+    document.getElementById('proj-card').innerHTML=`<div class="empty">
+      <p style="margin-bottom:1rem">You are not in a team yet</p>
+      <div class="fx gap1" style="justify-content:center">
+        <button class="btn bp bsm" onclick="openM('ctm')">➕ Create Team</button>
+        <button class="btn bss bsm" onclick="openM('jtm')">🔗 Join Team</button>
+      </div></div>`;
+    document.getElementById('mem-list').innerHTML='<div class="empty">No team yet</div>';
+    document.getElementById('dl-list').innerHTML='<div class="empty">No deadlines</div>';
+    document.getElementById('mt-list').innerHTML='<div class="empty">No meetings</div>';
+    document.getElementById('act-list').innerHTML='<div class="empty">No recent activity</div>';
+    return;
+  }
+  _team=teams[0];
+  document.getElementById('s4').textContent=_team.members?.length||1;
+  document.getElementById('mem-list').innerHTML=(_team.members||[]).slice(0,4).map(m=>`
+    <div class="mem-card"><div class="av" style="width:28px;height:28px;font-size:.7rem">${(m.user?.name||'?')[0].toUpperCase()}</div>
+    <div><div style="font-size:.83rem;font-weight:600">${m.user?.name||'-'}</div>
+    <div style="font-size:.72rem;color:var(--sb)">${m.roleInTeam||'Member'}</div></div></div>`).join('');
+
+  const pr=await GET(`/projects/team/${_team.id}`);
+  if(!pr?.data){
+    document.getElementById('s1').textContent='No Project';
+    document.getElementById('proj-card').innerHTML=`<div class="empty">
+      <p style="margin-bottom:1rem">No project created yet</p>
+      <button class="btn bp bsm" onclick="openM('cpm')">📁 Create Project</button></div>`;
+  }else{
+    _proj=pr.data;
+    document.getElementById('s1').textContent=(_proj.status||'').replace(/_/g,' ');
+    document.getElementById('s2').textContent=(_proj.progressPercentage||0)+'%';
+    document.getElementById('pb').style.width=(_proj.progressPercentage||0)+'%';
+    document.getElementById('pb').style.background=`linear-gradient(90deg,${pcolor(_proj.progressPercentage||0)},${pcolor(_proj.progressPercentage||0)}88)`;
+    document.getElementById('proj-card').innerHTML=`
+      <div><div style="font-weight:700;font-size:1rem;margin-bottom:.35rem">${_proj.title}</div>
+      <div style="color:var(--mt);font-size:.8rem;margin-bottom:.75rem">${_proj.domain||''} ${_proj.technology?'· '+_proj.technology:''}</div>
+      <div class="fxb" style="margin-bottom:.5rem">
+        <span style="font-size:.75rem;color:var(--sb)">Progress</span>
+        <strong style="font-size:.8rem">${_proj.progressPercentage||0}%</strong>
+      </div>
+      <div class="prog"><div class="progb" style="width:${_proj.progressPercentage||0}%;background:linear-gradient(90deg,${pcolor(_proj.progressPercentage||0)},${pcolor(_proj.progressPercentage||0)}88)"></div></div>
+      <div class="fxb" style="margin-top:.75rem">${sbadge(_proj.status)}
+      ${_proj.deadline?`<span style="font-size:.75rem;color:var(--sb)">Due: ${fd2(_proj.deadline)}</span>`:''}
+      </div>${_proj.remarks?`<div class="alert alert-info" style="margin-top:.75rem">💬 ${_proj.remarks}</div>`:''}</div>`;
+    if(_proj.status==='DRAFT'||_proj.status==='REVISION_REQUESTED'){
+      document.getElementById('proj-card').innerHTML+=`<button class="btn bp bsm" style="margin-top:.75rem" onclick="submitProject()">📤 Submit for Review</button>`;
+    }
+  }
+
+  // Deadlines
+  const dr=await GET('/deadlines/my/pending');const dls=dr?.data||[];
+  document.getElementById('s3').textContent=dls.length;
+  if(!dls.length){document.getElementById('dl-list').innerHTML='<div class="empty">No pending deadlines 🎉</div>';}
+  else{document.getElementById('dl-list').innerHTML=dls.slice(0,4).map(d=>{
+    const urgent=(new Date(d.dueDate)-new Date())<86400000;
+    return`<div class="dl-item ${urgent?'urgent':''}">
+      <div style="font-size:.83rem;font-weight:600">${d.title}</div>
+      <div style="font-size:.73rem;color:var(--sb)">${fdt(d.dueDate)}</div>
+      ${urgent?'<span class="bdg ddn" style="margin-top:.3rem">Urgent</span>':''}
+    </div>`}).join('');}
+
+  // Meetings
+  const mr=await GET(`/meetings/upcoming/student/${_u.id}`);const mts=mr?.data||[];
+  if(!mts.length){document.getElementById('mt-list').innerHTML='<div class="empty">No upcoming meetings</div>';}
+  else{document.getElementById('mt-list').innerHTML=mts.slice(0,3).map(m=>`
+    <div class="mt-item"><div style="font-size:.83rem;font-weight:600">${m.title}</div>
+    <div style="font-size:.73rem;color:var(--sb)">${fdt(m.meetingDate)}</div>
+    ${m.meetingLink?`<a href="${m.meetingLink}" target="_blank" style="font-size:.72rem;color:var(--pl)">🔗 Join Online</a>`:''}</div>`).join('');}
+
+  // Activity
+  const ar=await GET('/users/me/activity?size=8');const acts=ar?.data?.content||[];
+  if(!acts.length){document.getElementById('act-list').innerHTML='<div class="empty">No recent activity</div>';}
+  else{document.getElementById('act-list').innerHTML=`<div class="tl">${acts.map(a=>`
+    <div class="tli"><div class="tlt">${ta(a.createdAt)}</div>
+    <div class="tln">${(a.action||'').replace(/_/g,' ')}</div>
+    <div class="tld">${a.details||''}</div></div>`).join('')}</div>`;}
+}
+
+async function loadTeamTab(){
+  const tr=await GET('/teams/my');const teams=tr?.data||[];
+  const el=document.getElementById('team-content');
+  if(!teams.length){
+    el.innerHTML=`<div class="card"><div class="empty" style="padding:2rem">
+      <p style="font-size:1rem;margin-bottom:1rem">You are not in a team yet</p>
+      <div class="fx gap2" style="justify-content:center">
+        <button class="btn bp" onclick="openM('ctm')">➕ Create Team</button>
+        <button class="btn bss" onclick="openM('jtm')">🔗 Join Team</button>
+      </div></div></div>`;return;
+  }
+  const t=teams[0];
+  el.innerHTML=`<div class="card">
+    <div class="fxb" style="margin-bottom:1.25rem">
+      <div><div style="font-size:1.1rem;font-weight:700">${t.name}</div>
+      <div style="font-size:.8rem;color:var(--sb)">Invite Code: <strong style="color:var(--pl);font-size:1rem">${t.inviteCode}</strong></div></div>
+      <div><div style="font-size:.8rem;color:var(--mt)">Faculty Guide</div>
+      <div style="font-size:.85rem;font-weight:600">${t.facultyGuide?.name||'Not assigned'}</div></div>
+    </div>
+    <div class="ct2" style="margin-bottom:.75rem">Team Members (${t.members?.length||0})</div>
+    ${(t.members||[]).map(m=>`<div class="mem-card">
+      <div class="av" style="width:36px;height:36px;font-size:.85rem">${(m.user?.name||'?')[0].toUpperCase()}</div>
+      <div style="flex:1"><div style="font-size:.85rem;font-weight:600">${m.user?.name||'-'}</div>
+      <div style="font-size:.73rem;color:var(--sb)">${m.user?.email||''}</div></div>
+      <span class="bdg ${m.roleInTeam==='LEADER'?'dpr':'dmt'}">${m.roleInTeam||'Member'}</span>
+    </div>`).join('')}
+  </div>`;
+}
+
+async function loadProjectTab(){
+  const el=document.getElementById('proj-content');
+  if(!_team){el.innerHTML='<div class="card"><div class="empty">Join or create a team first</div></div>';return;}
+  if(!_proj){
+    el.innerHTML=`<div class="card"><div class="empty" style="padding:2rem">
+      <p style="margin-bottom:1rem">No project created yet</p>
+      <button class="btn bp" onclick="openM('cpm')">📁 Create Project</button>
+    </div></div>`;return;
+  }
+  el.innerHTML=`
+    <div class="card">
+      <div class="fxb" style="margin-bottom:1.25rem">
+        <div><div style="font-size:1.1rem;font-weight:700">${_proj.title}</div>
+        <div style="font-size:.8rem;color:var(--mt);margin-top:.2rem">${_proj.domain||''} ${_proj.technology?'· '+_proj.technology:''}</div></div>
+        ${sbadge(_proj.status)}
+      </div>
+      <div style="color:var(--mt);font-size:.85rem;margin-bottom:1.25rem">${_proj.description||''}</div>
+      <div class="fxb" style="margin-bottom:.5rem">
+        <span style="font-size:.8rem;color:var(--sb)">Progress</span>
+        <strong>${_proj.progressPercentage||0}%</strong>
+      </div>
+      <div class="prog" style="height:10px"><div class="progb" style="width:${_proj.progressPercentage||0}%"></div></div>
+      <div style="margin-top:1.25rem">
+        <label class="fl">Update Progress (%)</label>
+        <div class="fx gap1">
+          <input type="range" id="prog-slider" min="0" max="100" value="${_proj.progressPercentage||0}" style="flex:1;accent-color:var(--p)" oninput="document.getElementById('prog-val').textContent=this.value+'%'">
+          <span id="prog-val" style="font-weight:700;min-width:40px">${_proj.progressPercentage||0}%</span>
+          <button class="btn bp bsm" onclick="updateProgress()">Save</button>
+        </div>
+      </div>
+      ${_proj.facultyGuide?`<div style="margin-top:1rem"><span style="font-size:.78rem;color:var(--sb)">Faculty Guide: </span><strong style="font-size:.85rem">${_proj.facultyGuide.name}</strong></div>`:''}
+      ${_proj.deadline?`<div style="margin-top:.5rem"><span style="font-size:.78rem;color:var(--sb)">Deadline: </span><strong style="font-size:.85rem">${fd2(_proj.deadline)}</strong></div>`:''}
+      ${_proj.remarks?`<div class="alert alert-info" style="margin-top:1rem">💬 Faculty Remarks: ${_proj.remarks}</div>`:''}
+      <div style="margin-top:1.25rem;display:flex;gap:.75rem;flex-wrap:wrap">
+        ${(_proj.status==='DRAFT'||_proj.status==='REVISION_REQUESTED')?`<button class="btn bp bsm" onclick="submitProject()">📤 Submit for Review</button>`:''}
+        <button class="btn bss bsm" onclick="showTab('files')">📎 View Files</button>
+      </div>
+    </div>`;
+}
+
+async function loadFilesTab(){
+  if(!_proj){document.getElementById('files-list').innerHTML='<div class="empty">No project yet</div>';return;}
+  const r=await GET(`/files/project/${_proj.id}`);const files=r?.data||[];
+  const el=document.getElementById('files-list');
+  if(!files.length){el.innerHTML='<div class="empty">No files uploaded yet</div>';return;}
+  const icons={PDF_REPORT:'📄',PRESENTATION:'📊',SOURCE_CODE:'💻',IMAGE:'🖼️',DOCUMENTATION:'📝',OTHER:'📎'};
+  el.innerHTML=`<div style="display:grid;gap:.75rem">${files.map(f=>`
+    <div style="display:flex;align-items:center;gap:.85rem;padding:.85rem;background:var(--g);border-radius:10px;border:1px solid var(--br)">
+      <span style="font-size:1.5rem">${icons[f.fileType]||'📎'}</span>
+      <div style="flex:1">
+        <div style="font-size:.85rem;font-weight:600">${f.originalName}</div>
+        <div style="font-size:.73rem;color:var(--sb)">${f.fileType?.replace(/_/g,' ')||''} · ${f.description||''} · ${ta(f.uploadedAt)}</div>
+      </div>
+       <a href="${BASE}/files/view/${f.filePath}"
+     class="btn bp bsm"
+     target="_blank">
+     🔍 View
+  </a>
+      <a href="${BASE}/files/download/${f.filePath}" class="btn bss bsm" target="_blank">⬇ Download</a>
+    </div>`).join('')}</div>`;
+}
+
+async function loadDeadlinesTab(){
+  if(!_proj){document.getElementById('dl-content').innerHTML='<div class="empty">No project yet</div>';return;}
+  const r=await GET(`/deadlines/project/${_proj.id}`);const dls=r?.data||[];
+  const el=document.getElementById('dl-content');
+  if(!dls.length){el.innerHTML='<div class="empty">No deadlines set yet</div>';return;}
+  el.innerHTML=dls.map(d=>{
+    const urgent=(new Date(d.dueDate)-new Date())<86400000&&!d.isCompleted;
+    return`<div style="display:flex;align-items:center;gap:1rem;padding:.85rem;background:var(--g);border-radius:10px;margin-bottom:.65rem;border-left:3px solid ${d.isCompleted?'var(--ok)':urgent?'var(--d)':'var(--w)'}">
+      <div style="flex:1"><div style="font-size:.88rem;font-weight:600">${d.title}</div>
+      <div style="font-size:.75rem;color:var(--sb)">${fdt(d.dueDate)}</div>
+      ${d.description?`<div style="font-size:.78rem;color:var(--mt);margin-top:.2rem">${d.description}</div>`:''}
+      </div>
+      <span class="bdg ${d.isCompleted?'dok':urgent?'ddn':'dwn'}">${d.isCompleted?'Done':urgent?'Urgent':'Pending'}</span>
+      ${!d.isCompleted?`<button class="btn bok bsm" onclick="markDone(${d.id},this)">✔ Done</button>`:''}</div>`}).join('');
+}
+
+async function loadMeetingsTab(){
+  const r=await GET(`/meetings/upcoming/student/${_u.id}`);const mts=r?.data||[];
+  const el=document.getElementById('mt-content');
+  if(!mts.length){el.innerHTML='<div class="empty">No upcoming meetings</div>';return;}
+  el.innerHTML=mts.map(m=>`
+    <div style="padding:.9rem;background:var(--g);border-radius:10px;margin-bottom:.65rem;border-left:3px solid var(--p)">
+      <div style="font-weight:600;font-size:.9rem">${m.title}</div>
+      <div style="font-size:.78rem;color:var(--sb);margin-top:.2rem">${fdt(m.meetingDate)}</div>
+      ${m.agenda?`<div style="font-size:.8rem;color:var(--mt);margin-top:.35rem">Agenda: ${m.agenda}</div>`:''}
+      ${m.location?`<div style="font-size:.78rem;color:var(--sb)">📍 ${m.location}</div>`:''}
+      ${m.meetingLink?`<a href="${m.meetingLink}" target="_blank" class="btn bp bsm" style="margin-top:.5rem">🔗 Join Meeting</a>`:''}</div>`).join('');
+}
+
+async function loadProfileTab(){
+  const r=await GET('/users/me');const u=r?.data;if(!u)return;
+  document.getElementById('prof-info').innerHTML=`
+    <div style="display:grid;gap:.65rem">
+      <div><span style="font-size:.73rem;color:var(--sb)">Name</span><div style="font-size:.88rem;font-weight:600">${u.name}</div></div>
+      <div><span style="font-size:.73rem;color:var(--sb)">Email</span><div style="font-size:.88rem">${u.email}</div></div>
+      <div><span style="font-size:.73rem;color:var(--sb)">Roll Number</span><div style="font-size:.88rem;font-weight:600">${u.rollNumber||'-'}</div></div>
+      <div><span style="font-size:.73rem;color:var(--sb)">Department</span><div style="font-size:.88rem">${u.department?.name||'-'}</div></div>
+      <div><span style="font-size:.73rem;color:var(--sb)">Section</span><div style="font-size:.88rem">${u.section?.name||'-'}</div></div>
+      <div><span style="font-size:.73rem;color:var(--sb)">Skills</span><div style="font-size:.88rem">${u.skills||'-'}</div></div>
+    </div>`;
+  document.getElementById('prof-links').innerHTML=`
+    <div style="display:grid;gap:.65rem">
+      ${u.githubUrl?`<a href="${u.githubUrl}" target="_blank" class="btn bss" style="justify-content:flex-start">🐙 GitHub</a>`:'<div style="color:var(--sb);font-size:.83rem">No GitHub linked</div>'}
+      ${u.linkedinUrl?`<a href="${u.linkedinUrl}" target="_blank" class="btn bss" style="justify-content:flex-start">💼 LinkedIn</a>`:'<div style="color:var(--sb);font-size:.83rem">No LinkedIn linked</div>'}
+      ${u.portfolioUrl?`<a href="${u.portfolioUrl}" target="_blank" class="btn bss" style="justify-content:flex-start">🌐 Portfolio</a>`:'<div style="color:var(--sb);font-size:.83rem">No Portfolio linked</div>'}
+      ${u.resumePath?`<a href="${BASE}/files/download/${u.resumePath}" target="_blank" class="btn bss" style="justify-content:flex-start">📄 Resume</a>`:'<div style="color:var(--sb);font-size:.83rem">No resume uploaded</div>'}
+    </div>`;
+  document.getElementById('pskills').value=u.skills||'';
+  document.getElementById('pgithub').value=u.githubUrl||'';
+  document.getElementById('plinked').value=u.linkedinUrl||'';
+  document.getElementById('pport').value=u.portfolioUrl||'';
+  document.getElementById('pachiev').value=u.achievements||'';
+}
+
+// ACTIONS
+async function createTeam(){
+  const name=document.getElementById('tname').value.trim();
+  if(!name){toast('Team name required','w');return;}
+  const r=await POST('/teams',{name});
+  if(r?.data){toast('Team created!','s');closeM('ctm');document.getElementById('tname').value='';location.reload();}
+}
+
+async function joinTeam(){
+  const code=document.getElementById('icode').value.trim().toUpperCase();
+  if(!code){toast('Enter invite code','w');return;}
+  const r=await POST('/teams/join',{inviteCode:code});
+  if(r?.data){toast('Joined team!','s');closeM('jtm');location.reload();}
+}
+
+async function createProject(){
+  if(!_team){toast('Join a team first','w');return;}
+  const title=document.getElementById('ptitle').value.trim();
+  if(!title){toast('Project title required','w');return;}
+  const dl=document.getElementById('pdl').value;
+  const r=await POST(`/projects/team/${_team.id}`,{
+    title,description:document.getElementById('pdesc').value.trim(),
+    technology:document.getElementById('ptech').value.trim(),
+    domain:document.getElementById('pdom').value.trim(),
+    deadline:dl||null
+  });
+  if(r?.data){toast('Project created!','s');closeM('cpm');location.reload();}
+}
+
+async function submitProject(){
+  if(!_proj){return;}
+  const r=await PATCH(`/projects/${_proj.id}/submit`);
+  if(r?.success||r?.data){toast('Project submitted for review!','s');location.reload();}
+}
+
+async function updateProgress(){
+  if(!_proj){return;}
+  const val=parseInt(document.getElementById('prog-slider').value);
+  const r=await PATCH(`/projects/${_proj.id}/progress`,{progress:val});
+  if(r?.success||r?.data){toast('Progress updated!','s');}
+}
+
+async function markDone(id,btn){
+  btn.disabled=true;
+  const r=await PATCH(`/deadlines/${id}/complete`);
+  if(r?.data){toast('Marked as complete!','s');loadDeadlinesTab();}else btn.disabled=false;
+}
+
+async function uploadFile(){
+  if(!_proj){toast('No project found','w');return;}
+  const file=document.getElementById('ffile').files[0];
+  if(!file){toast('Select a file','w');return;}
+  const ftype=document.getElementById('ftype').value;
+  const fdesc=document.getElementById('fdesc').value;
+  const fd=new FormData();
+  fd.append('file',file);fd.append('fileType',ftype);fd.append('description',fdesc);
+  const r=await POSTFD(`/files/project/${_proj.id}`,fd);
+  if(r?.data){toast('File uploaded!','s');closeM('upm');loadFilesTab();}
+}
+
+async function updateProfile(){
+  const r=await api('PUT','/users/me',{
+    skills:document.getElementById('pskills').value,
+    githubUrl:document.getElementById('pgithub').value,
+    linkedinUrl:document.getElementById('plinked').value,
+    portfolioUrl:document.getElementById('pport').value,
+    achievements:document.getElementById('pachiev').value
+  });
+  if(r?.data){toast('Profile updated!','s');}
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  loadDash();loadNC();
+});
+</script>
+</body>
+</html>

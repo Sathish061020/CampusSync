@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — CampusSync</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--p:#6366f1;--pd:#4f46e5;--pl:#818cf8;--sec:#14b8a6;--d:#ef4444;--ok:#22c55e;--w:#f97316;--inf:#3b82f6;--bg:#0f0f1a;--c:rgba(255,255,255,.04);--c2:rgba(255,255,255,.07);--g:rgba(255,255,255,.05);--inp:rgba(255,255,255,.07);--tx:#f1f5f9;--mt:#94a3b8;--sb:#64748b;--br:rgba(255,255,255,.09);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(20,184,166,.08) 0%,transparent 50%);pointer-events:none;z-index:0;}
+aside{position:fixed;top:0;left:0;width:260px;height:100vh;background:rgba(15,15,26,.97);backdrop-filter:blur(20px);border-right:1px solid var(--br);display:flex;flex-direction:column;z-index:1000;overflow-y:auto;}
+.sbl{display:flex;align-items:center;gap:.75rem;padding:1.2rem 1rem;border-bottom:1px solid var(--br);}
+.lbx{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--sec));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;box-shadow:0 4px 12px rgba(99,102,241,.4);}
+.lnm{font-weight:700;font-size:.95rem;}.lsb{font-size:.65rem;color:var(--sb);}
+nav{flex:1;padding:.65rem;}
+.nl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--sb);padding:.6rem .7rem .2rem;}
+a.ni{display:flex;align-items:center;gap:.6rem;padding:.52rem .7rem;border-radius:8px;cursor:pointer;color:var(--mt);font-size:.82rem;font-weight:500;transition:all .2s;margin-bottom:2px;text-decoration:none;}
+a.ni:hover{background:var(--g);color:var(--tx);}
+a.ni.on{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.nbdg{margin-left:auto;background:var(--d);color:#fff;font-size:.6rem;font-weight:700;padding:1px 6px;border-radius:20px;}
+.sft{padding:.8rem;border-top:1px solid var(--br);}
+.sfu{display:flex;align-items:center;gap:.6rem;padding:.4rem;border-radius:8px;margin-bottom:.5rem;}
+.av{border-radius:50%;background:linear-gradient(135deg,var(--p),var(--sec));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;width:32px;height:32px;font-size:.78rem;}
+.un{font-size:.78rem;font-weight:600;}.ur{font-size:.65rem;color:var(--sb);}
+.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+.tbar{position:sticky;top:0;height:64px;background:rgba(15,15,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--br);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;z-index:900;}
+.tbt{font-size:1.05rem;font-weight:600;flex:1;}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--br);background:var(--g);color:var(--mt);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;font-size:1rem;}
+.ib:hover{background:var(--c2);color:var(--tx);}
+.nbc{position:absolute;top:-4px;right:-4px;background:var(--d);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.ct{flex:1;padding:1.5rem;}
+.ph{margin-bottom:1.5rem;}.ph h1{font-size:1.5rem;font-weight:700;}.ph p{color:var(--mt);font-size:.85rem;margin-top:.2rem;}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.sc{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.1rem;transition:all .2s;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.c1::before{background:linear-gradient(90deg,var(--p),var(--pl));}
+.sc.c2::before{background:linear-gradient(90deg,var(--sec),#2dd4bf);}
+.sc.c3::before{background:linear-gradient(90deg,var(--inf),#60a5fa);}
+.sc.c4::before{background:linear-gradient(90deg,var(--w),#fbbf24);}
+.sc.c5::before{background:linear-gradient(90deg,var(--ok),#4ade80);}
+.sc.c6::before{background:linear-gradient(90deg,var(--d),#f87171);}
+.sc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.3);}
+.si{position:absolute;top:.9rem;right:.9rem;font-size:1.5rem;opacity:.14;}
+.sl{font-size:.68rem;color:var(--sb);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.sv{font-size:1.85rem;font-weight:800;margin:.2rem 0;}
+.card{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.2rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.ct2{font-weight:600;font-size:.95rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.mt2{margin-top:1.2rem;}
+.tbl{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{padding:.6rem .85rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sb);background:rgba(255,255,255,.02);border-bottom:1px solid var(--br);text-align:left;}
+tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:all .2s;}
+tbody tr:hover{background:rgba(255,255,255,.03);}
+tbody tr:last-child{border-bottom:none;}
+tbody td{padding:.72rem .85rem;font-size:.83rem;color:var(--mt);}
+tbody td strong{color:var(--tx);}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .85rem;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;outline:none;text-decoration:none;font-family:'Inter',sans-serif;}
+.bsm{padding:.28rem .6rem;font-size:.73rem;}
+.bp{background:var(--p);color:#fff;}.bp:hover{background:var(--pd);}
+.bss{background:var(--g);border:1px solid var(--br);color:var(--tx);}.bss:hover{background:var(--c2);}
+.bok{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);color:#4ade80;}.bok:hover{background:rgba(34,197,94,.25);}
+.bwn{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3);color:#fbbf24;}.bwn:hover{background:rgba(245,158,11,.25);}
+.bdn{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.3);color:#f87171;}.bdn:hover{background:rgba(239,68,68,.25);}
+.wf{width:100%;justify-content:center;}
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;}
+.dok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.2);}
+.dwn{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.2);}
+.ddn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.2);}
+.din{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
+.dmt{background:rgba(100,116,139,.15);color:var(--mt);border:1px solid rgba(100,116,139,.2);}
+.dpr{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.tl{position:relative;padding-left:1.2rem;}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:0;width:2px;background:linear-gradient(180deg,var(--p),transparent);}
+.tli{position:relative;padding-bottom:1rem;padding-left:.8rem;}
+.tli::before{content:'';position:absolute;left:-9px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--p);box-shadow:0 0 0 3px rgba(99,102,241,.2);}
+.tlt{font-size:.68rem;color:var(--sb);}
+.tln{font-size:.83rem;font-weight:600;color:var(--tx);}
+.tld{font-size:.78rem;color:var(--mt);}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(4px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.ov.show{opacity:1;pointer-events:all;}
+.modal{background:#1a1a2e;border:1px solid var(--br);border-radius:20px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;transform:scale(.95) translateY(10px);transition:transform .2s;}
+.ov.show .modal{transform:scale(1) translateY(0);}
+.mh{display:flex;align-items:center;padding:1.1rem 1.4rem;border-bottom:1px solid var(--br);}
+.mht{font-weight:700;font-size:.95rem;flex:1;}
+.mx{width:26px;height:26px;border-radius:6px;background:var(--g);border:1px solid var(--br);color:var(--mt);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .2s;}
+.mx:hover{background:rgba(239,68,68,.15);color:var(--d);}
+.mb{padding:1.4rem;}
+.mft{padding:.8rem 1.4rem;border-top:1px solid var(--br);display:flex;justify-content:flex-end;gap:.6rem;}
+.fg{margin-bottom:.9rem;}
+.fl{display:block;font-size:.73rem;font-weight:600;color:var(--mt);margin-bottom:.32rem;}
+.fc{width:100%;background:var(--inp);border:1px solid var(--br);border-radius:8px;padding:.55rem .82rem;color:var(--tx);font-size:.85rem;font-family:'Inter',sans-serif;outline:none;transition:all .2s;}
+.fc:focus{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 3px rgba(99,102,241,.1);}
+.fc::placeholder{color:var(--sb);}
+select.fc{cursor:pointer;}select.fc option{background:#1a1a2e;color:var(--tx);}
+textarea.fc{resize:vertical;min-height:75px;}
+.ndd{position:absolute;top:44px;right:0;width:320px;background:#1a1a2e;border:1px solid var(--br);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:1500;display:none;max-height:420px;overflow-y:auto;}
+.ndd.show{display:block;}
+.nhd{display:flex;align-items:center;padding:.85rem 1rem;border-bottom:1px solid var(--br);font-weight:700;font-size:.88rem;}
+.nit{display:flex;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);transition:all .2s;}
+.nit:hover{background:var(--g);}
+.nit.ur{background:rgba(99,102,241,.04);}
+.nio{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.9rem;background:rgba(99,102,241,.15);color:var(--pl);}
+.ntt{font-size:.78rem;font-weight:600;color:var(--tx);}
+.ntm{font-size:.73rem;color:var(--mt);}
+.ntme{font-size:.67rem;color:var(--sb);margin-top:2px;}
+#toasts{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;display:flex;flex-direction:column;gap:.45rem;}
+.toast{background:#1c1c2e;border:1px solid var(--br);border-radius:10px;padding:.78rem .95rem;display:flex;align-items:center;gap:.6rem;min-width:255px;max-width:350px;font-size:.83rem;box-shadow:0 8px 30px rgba(0,0,0,.55);animation:tin .3s ease;}
+.toast.s{border-left:3px solid var(--ok);}.toast.e{border-left:3px solid var(--d);}.toast.w{border-left:3px solid var(--w);}.toast.i{border-left:3px solid var(--p);}
+.tcl{cursor:pointer;color:var(--sb);margin-left:auto;}
+@keyframes tin{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+.spin{width:28px;height:28px;border:3px solid rgba(99,102,241,.2);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite;margin:auto;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.fxb{display:flex;align-items:center;justify-content:space-between;}
+.fx{display:flex;align-items:center;}.gap1{gap:.5rem;}.gap2{gap:1rem;}
+.empty{color:var(--sb);text-align:center;padding:1.5rem;font-size:.83rem;}
+@media(max-width:900px){aside{transform:translateX(-100%);}.main{margin-left:0;}.g2{grid-template-columns:1fr;}.sg{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sbl">
+    <div class="lbx">CS</div>
+    <div><div class="lnm">CampusSync</div><div class="lsb">Super Admin</div></div>
+  </div>
+  <nav>
+    <div class="nl">Overview</div>
+    <a href="/pages/project_search.html" class="ni">
+  🔍 Search Projects
+</a>
+    <a href="#" class="ni on" onclick="showTab('dash',this)">🏠 Dashboard</a>
+    <a href="#" class="ni" onclick="showTab('analytics',this)">📊 Analytics</a>
+    <div class="nl">Management</div>
+<a href="#" class="ni" onclick="showTab('schools',this)">🏫 Schools</a>
+<div class="nl">Users</div>
+    <a href="#" class="ni" onclick="showTab('users',this)">👥 All Users</a>
+    <a href="#" class="ni" onclick="openM('stm')">👨‍🏫 Add Staff</a>
+    <a href="#" class="ni" onclick="showTab('approvals',this)">✅ Approvals <span class="nbdg" id="ab" style="display:none">0</span></a>
+    <div class="nl">System</div>
+    <a href="#" class="ni" onclick="showTab('logs',this)">📝 Audit Logs</a>
+  </nav>
+  <div class="sft">
+    <div class="sfu">
+      <div class="av" id="sav">A</div>
+      <div><div class="un" id="snm">Admin</div><div class="ur">Super Admin</div></div>
+    </div>
+    <button class="btn bss wf" style="font-size:.76rem;padding:.36rem;" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="tbar">
+    <button class="ib" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="tbt" id="pgt">System Dashboard</div>
+    <div class="fx gap1">
+      <div style="position:relative">
+        <button class="ib" id="nbn">🔔<span class="nbc" id="nct" style="display:none">0</span></button>
+        <div class="ndd" id="ndd">
+          <div class="nhd">Notifications
+            <button class="btn bss bsm" style="margin-left:auto;font-size:.67rem" onclick="markRead()">Mark all read</button>
+          </div>
+          <div id="nlist"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ct">
+
+    <!-- DASHBOARD TAB -->
+    <div id="tab-dash">
+      <div class="ph"><h1>⚡ System Overview</h1><p>Anurag University — CampusSync Administration</p></div>
+      <div class="sg">
+        <div class="sc c1"><span class="si">🎓</span><div class="sl">Total Students</div><div class="sv" id="s1">—</div></div>
+        <div class="sc c2"><span class="si">👨‍🏫</span><div class="sl">Faculty</div><div class="sv" id="s2">—</div></div>
+        <div class="sc c3"><span class="si">🏫</span><div class="sl">Schools</div><div class="sv" id="s3">—</div></div>
+        <div class="sc c4"><span class="si">🏛️</span><div class="sl">Departments</div><div class="sv" id="s4">—</div></div>
+        <div class="sc c5"><span class="si">📁</span><div class="sl">Projects</div><div class="sv" id="s5">—</div></div>
+        <div class="sc c6"><span class="si">⏳</span><div class="sl">Pending Approvals</div><div class="sv" id="s6">—</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ct2" style="margin-bottom:1rem">📊 Projects by Status</div><canvas id="cp1" height="200"></canvas></div>
+        <div class="card"><div class="ct2" style="margin-bottom:1rem">👥 Users by Role</div><canvas id="cu1" height="200"></canvas></div>
+      </div>
+      <div class="card mt2">
+        <div class="ct2" style="margin-bottom:1rem">⚡ Quick Actions</div>
+        <div class="fx gap1" style="flex-wrap:wrap">
+          <button class="btn bp" onclick="openM('sm')">➕ New School</button>
+          <button class="btn bss" onclick="openM('dm')">➕ New Department</button>
+          <button class="btn bss" onclick="openM('secm')">➕ New Section</button>
+          <button class="btn bss" onclick="openM('stm')">➕ Add Staff</button>
+          <button class="btn bwn" onclick="showTab('approvals')">✅ Approve Students</button>
+        </div>
+      </div>
+      <div class="card mt2">
+        <div class="fxb" style="margin-bottom:1rem">
+          <div class="ct2">⏳ Pending Approvals</div>
+          <button class="btn bss bsm" onclick="showTab('approvals')">View All →</button>
+        </div>
+        <div id="pp"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+      <div class="card mt2">
+        <div class="fxb" style="margin-bottom:1rem">
+          <div class="ct2">📝 Recent Activity</div>
+          <button class="btn bss bsm" onclick="showTab('logs')">Full Logs →</button>
+        </div>
+        <div id="lp"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div id="tab-analytics" style="display:none">
+      <div class="ph"><h1>📊 Analytics</h1><p>Detailed system statistics and reports</p></div>
+      <div class="sg">
+        <div class="sc c1"><span class="si">🎓</span><div class="sl">Students</div><div class="sv" id="a1">—</div></div>
+        <div class="sc c2"><span class="si">👨‍🏫</span><div class="sl">Faculty</div><div class="sv" id="a2">—</div></div>
+        <div class="sc c3"><span class="si">🏫</span><div class="sl">Schools</div><div class="sv" id="a3">—</div></div>
+        <div class="sc c4"><span class="si">🏛️</span><div class="sl">Departments</div><div class="sv" id="a4">—</div></div>
+        <div class="sc c5"><span class="si">📋</span><div class="sl">Sections</div><div class="sv" id="a5">—</div></div>
+        <div class="sc c6"><span class="si">👥</span><div class="sl">Teams</div><div class="sv" id="a6">—</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ct2" style="margin-bottom:1rem">📁 Project Status Distribution</div><canvas id="cp2" height="220"></canvas></div>
+        <div class="card"><div class="ct2" style="margin-bottom:1rem">🏫 Schools</div><div id="schl"><div class="empty">Loading…</div></div></div>
+      </div>
+      <div class="card mt2">
+        <div class="ct2" style="margin-bottom:1rem">🏛️ All Departments</div>
+        <div id="dptl"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- APPROVALS TAB -->
+    <div id="tab-approvals" style="display:none">
+      <div class="ph"><h1>✅ Student Approvals</h1><p>Review and approve pending student registrations</p></div>
+      <div class="card"><div id="apt"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div></div>
+    </div>
+
+    <!-- SCHOOLS TAB - clickable expand: school -> departments -> sections -->
+    <div id="tab-schools" style="display:none">
+      <div class="ph">
+        <div class="fxb">
+          <div>
+            <h1>🏫 Schools & Departments</h1>
+            <p>Click a school to view its departments, click a department to view its sections</p>
+          </div>
+          <div class="fx gap1">
+            <button class="btn bss bsm" onclick="openM('dm')">➕ New Department</button>
+            <button class="btn bss bsm" onclick="openM('secm')">➕ New Section</button>
+            <button class="btn bp bsm" onclick="openM('sm')">➕ New School</button>
+          </div>
+        </div>
+      </div>
+      <div id="schools-tree"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div>
+    </div>
+
+    <!-- USERS TAB -->
+    <div id="tab-users" style="display:none">
+      <div class="ph"><h1>👥 All Users</h1><p>Manage all system users</p></div>
+      <div class="card">
+        <div class="fxb" style="margin-bottom:1rem">
+          <select id="rf" class="fc" style="width:175px" onchange="loadUsers()">
+            <option value="">All Roles</option>
+            <option value="STUDENT">Students</option>
+            <option value="FACULTY">Faculty</option>
+            <option value="HOD">HOD</option>
+            <option value="SCHOOL_DEAN">School Dean</option>
+            <option value="CLASS_INCHARGE">Class Incharge</option>
+          </select>
+          <button class="btn bp bsm" onclick="openM('stm')">➕ Add Staff</button>
+        </div>
+        <div id="utbl"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- LOGS TAB -->
+    <div id="tab-logs" style="display:none">
+      <div class="ph"><h1>📝 Audit Logs</h1><p>Complete system activity history</p></div>
+      <div class="card"><div id="ltbl"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCHOOL MODAL -->
+<div class="ov" id="sm">
+  <div class="modal">
+    <div class="mh"><div class="mht">🏫 Create School</div><button class="mx" onclick="closeM('sm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">School Name *</label><input id="sn" class="fc" placeholder="e.g. School of Engineering"></div>
+      <div class="fg"><label class="fl">Code</label><input id="sc" class="fc" placeholder="e.g. SOE"></div>
+      <div class="fg"><label class="fl">Description</label><textarea id="sd" class="fc" placeholder="Brief description"></textarea></div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('sm')">Cancel</button><button class="btn bp" onclick="createSchool()">Create School</button></div>
+  </div>
+</div>
+
+<!-- DEPT MODAL -->
+<div class="ov" id="dm">
+  <div class="modal">
+    <div class="mh"><div class="mht">🏛️ Create Department</div><button class="mx" onclick="closeM('dm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">School *</label><select id="dcs" class="fc"><option value="">Select School</option></select></div>
+      <div class="fg"><label class="fl">Name *</label><input id="dn" class="fc" placeholder="e.g. Computer Science and Engineering"></div>
+      <div class="fg"><label class="fl">Code</label><input id="dc" class="fc" placeholder="e.g. CSE"></div>
+      <div class="fg"><label class="fl">Description</label><textarea id="dd" class="fc"></textarea></div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('dm')">Cancel</button><button class="btn bp" onclick="createDept()">Create</button></div>
+  </div>
+</div>
+
+<!-- SECTION MODAL -->
+<div class="ov" id="secm">
+  <div class="modal">
+    <div class="mh"><div class="mht">📋 Create Section</div><button class="mx" onclick="closeM('secm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">School *</label><select id="secs" class="fc" onchange="loadD4S(this.value)"><option value="">Select School</option></select></div>
+      <div class="fg"><label class="fl">Department *</label><select id="secd" class="fc"><option value="">Select Department</option></select></div>
+      <div class="fg"><label class="fl">Section Name *</label><input id="secn" class="fc" placeholder="e.g. CSE-A"></div>
+      <div class="fg"><label class="fl">Academic Year</label><input id="secy" class="fc" placeholder="2024-25"></div>
+      <div class="fx gap2">
+        <div class="fg" style="flex:1"><label class="fl">Min Team Size</label><input type="number" id="secmn" class="fc" value="2" min="1"></div>
+        <div class="fg" style="flex:1"><label class="fl">Max Team Size</label><input type="number" id="secmx" class="fc" value="4" min="2"></div>
+      </div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('secm')">Cancel</button><button class="btn bp" onclick="createSec()">Create</button></div>
+  </div>
+</div>
+
+<!-- STAFF MODAL -->
+<div class="ov" id="stm">
+  <div class="modal">
+    <div class="mh"><div class="mht">👨‍🏫 Add Staff Member</div><button class="mx" onclick="closeM('stm')">✕</button></div>
+    <div class="mb">
+      <div class="fg"><label class="fl">Full Name *</label><input id="stn" class="fc" placeholder="Full name"></div>
+      <div class="fg"><label class="fl">Email *</label><input type="email" id="ste" class="fc" placeholder="email@anurag.edu.in"></div>
+      <div class="fg"><label class="fl">Password *</label><input type="password" id="stp" class="fc" placeholder="Min 8 characters"></div>
+      <div class="fg"><label class="fl">Role *</label>
+        <select id="str" class="fc">
+          <option value="">Select Role</option>
+          <option value="SCHOOL_DEAN">School Dean</option>
+          <option value="HOD">HOD</option>
+          <option value="FACULTY">Faculty</option>
+          <option value="CLASS_INCHARGE">Class Incharge</option>
+        </select>
+      </div>
+      <div class="fg"><label class="fl">School</label><select id="sts" class="fc" onchange="loadD4St(this.value)"><option value="">Select School</option></select></div>
+      <div class="fg"><label class="fl">Department</label><select id="std" class="fc"><option value="">Select Department</option></select></div>
+      <div class="fg"><label class="fl">Faculty ID</label><input id="stf" class="fc" placeholder="FAC001"></div>
+      <div class="fg"><label class="fl">Designation</label><input id="stg" class="fc" placeholder="Assistant Professor"></div>
+    </div>
+    <div class="mft"><button class="btn bss" onclick="closeM('stm')">Cancel</button><button class="btn bp" onclick="createStaff()">Add Staff</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script>
+const BASE='/api'; // relative path, works locally and hosted
+const _u=JSON.parse(localStorage.getItem('cs_user')||'null');
+const _tk=localStorage.getItem('cs_token');
+if(!_tk||!_u||_u.role!=='SUPER_ADMIN'){location.href='/index.html';}
+document.getElementById('snm').textContent=_u?.name||'Admin';
+document.getElementById('sav').textContent=(_u?.name||'A')[0].toUpperCase();
+
+async function api(m,u,b){
+  try{
+    const r=await fetch(BASE+u,{method:m,headers:{'Content-Type':'application/json','Authorization':'Bearer '+_tk},body:b?JSON.stringify(b):undefined});
+    const j=await r.json();if(!r.ok){toast(j.message||'Error','e');return null;}return j;
+  }catch(e){toast('Server error: '+e.message,'e');return null;}
+}
+const GET=u=>api('GET',u);
+const POST=(u,b)=>api('POST',u,b);
+const PATCH=(u,b)=>api('PATCH',u,b);
+
+function toast(msg,t='i',ms=4000){
+  const c=document.getElementById('toasts');const ic={s:'✅',e:'❌',w:'⚠️',i:'ℹ️'};
+  const d=document.createElement('div');d.className='toast '+t;
+  d.innerHTML=`<span>${ic[t]}</span><span style="flex:1">${msg}</span><span class="tcl" onclick="this.parentElement.remove()">✕</span>`;
+  c.appendChild(d);setTimeout(()=>d.remove(),ms);
+}
+function ta(s){if(!s)return'-';const d=new Date(s),n=new Date(),df=Math.floor((n-d)/1000);
+  if(df<60)return'just now';if(df<3600)return Math.floor(df/60)+'m ago';
+  if(df<86400)return Math.floor(df/3600)+'h ago';return Math.floor(df/86400)+'d ago';}
+function fd(s){if(!s)return'-';return new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function rb(r){const m={SUPER_ADMIN:'ddn',SCHOOL_DEAN:'dpr',HOD:'dwn',CLASS_INCHARGE:'din',FACULTY:'dok',STUDENT:'dmt'};
+  return`<span class="bdg ${m[r]||'dmt'}">${(r||'').replace(/_/g,' ')}</span>`;}
+
+function showTab(n,el){
+  ['dash','analytics','schools','approvals','users','logs'].forEach(t=>
+    document.getElementById('tab-'+t).style.display=t===n?'block':'none');
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('on'));
+  if(el)el.classList.add('on');
+  const titles={dash:'System Dashboard',analytics:'Analytics',schools:'Schools & Departments',approvals:'Student Approvals',users:'All Users',logs:'Audit Logs'};
+  document.getElementById('pgt').textContent=titles[n];
+  if(n==='approvals')loadApprovals();
+  if(n==='users')loadUsers();
+  if(n==='logs')loadLogs();
+  if(n==='analytics')loadAnalyticsTab();
+}
+function doLogout(){localStorage.clear();location.href='/index.html';}
+
+// NOTIF
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#nbn'),d=document.getElementById('ndd');
+  if(b){d.classList.toggle('show');if(d.classList.contains('show'))loadNotifs();}
+  else if(!e.target.closest('#ndd'))d.classList.remove('show');
+});
+async function loadNotifs(){
+  const r=await GET('/notifications');const l=r?.data||[];
+  const el=document.getElementById('nlist');
+  if(!l.length){el.innerHTML='<div class="empty">No notifications</div>';return;}
+  el.innerHTML=l.slice(0,12).map(n=>`<div class="nit ${!n.isRead?'ur':''}">
+    <div class="nio">🔔</div><div><div class="ntt">${n.title}</div>
+    <div class="ntm">${n.message}</div><div class="ntme">${ta(n.createdAt)}</div></div></div>`).join('');
+}
+async function markRead(){
+  await PATCH('/notifications/read-all');
+  document.getElementById('nct').style.display='none';loadNotifs();toast('Marked as read','s');
+}
+async function loadNC(){
+  const r=await GET('/notifications/unread-count');const c=r?.data?.count||0;
+  const el=document.getElementById('nct');
+  el.style.display=c>0?'flex':'none';if(c>0)el.textContent=c;
+}
+
+// ANALYTICS - MAIN
+let _ch={};
+async function loadAnalytics(){
+  const r=await GET('/admin/analytics');const d=r?.data;if(!d)return;
+  document.getElementById('s1').textContent=d.totalStudents||0;
+  document.getElementById('s2').textContent=d.totalFaculty||0;
+  document.getElementById('s3').textContent=d.totalSchools||0;
+  document.getElementById('s4').textContent=d.totalDepartments||0;
+  document.getElementById('s5').textContent=d.totalProjects||0;
+  document.getElementById('s6').textContent=d.pendingApprovals||0;
+  const ab=document.getElementById('ab');
+  if((d.pendingApprovals||0)>0){ab.textContent=d.pendingApprovals;ab.style.display='flex';}
+  if(_ch.p)_ch.p.destroy();
+  if(_ch.u)_ch.u.destroy();
+  _ch.p=new Chart(document.getElementById('cp1'),{type:'doughnut',data:{
+    labels:['Approved','In Progress','Draft'],
+    datasets:[{data:[d.approvedProjects||0,(d.totalProjects||0)-(d.approvedProjects||0),0],
+      backgroundColor:['#22c55e','#3b82f6','#64748b'],borderWidth:0}]
+  },options:{responsive:true,plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}}});
+  _ch.u=new Chart(document.getElementById('cu1'),{type:'bar',data:{
+    labels:['Students','Faculty','HODs'],
+    datasets:[{data:[d.totalStudents||0,d.totalFaculty||0,d.totalHODs||0],
+      backgroundColor:['rgba(99,102,241,.7)','rgba(20,184,166,.7)','rgba(245,158,11,.7)'],
+      borderRadius:8,borderWidth:0}]
+  },options:{responsive:true,plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#94a3b8'}},
+            y:{grid:{color:'rgba(255,255,255,.05)'},ticks:{color:'#94a3b8'}}}}});
+}
+
+// ANALYTICS TAB
+async function loadAnalyticsTab(){
+  const r=await GET('/admin/analytics');const d=r?.data;if(!d)return;
+  document.getElementById('a1').textContent=d.totalStudents||0;
+  document.getElementById('a2').textContent=d.totalFaculty||0;
+  document.getElementById('a3').textContent=d.totalSchools||0;
+  document.getElementById('a4').textContent=d.totalDepartments||0;
+  document.getElementById('a5').textContent=d.totalSections||0;
+  document.getElementById('a6').textContent=d.totalTeams||0;
+  if(_ch.p2)_ch.p2.destroy();
+  _ch.p2=new Chart(document.getElementById('cp2'),{type:'pie',data:{
+    labels:['Approved','Submitted','Draft','Rejected','Completed'],
+    datasets:[{data:[d.approvedProjects||0,0,0,0,0],
+      backgroundColor:['#22c55e','#3b82f6','#64748b','#ef4444','#6366f1'],borderWidth:0}]
+  },options:{responsive:true,plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}}});
+  const sr=await GET('/admin/schools');const sl=sr?.data||[];
+  document.getElementById('schl').innerHTML=sl.length?sl.map(s=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--br)">
+      <div><div style="font-weight:600;font-size:.85rem">${s.name}</div>
+      <div style="font-size:.73rem;color:var(--sb)">${s.code||''}</div></div>
+      <span class="bdg dok">Active</span></div>`).join(''):'<div class="empty">No schools yet</div>';
+  let allD=[];
+  for(const sc of sl){
+    const dr=await GET(`/admin/schools/${sc.id}/departments`);
+    (dr?.data||[]).forEach(dpt=>allD.push({...dpt,sn:sc.name}));
+  }
+  document.getElementById('dptl').innerHTML=allD.length?`<div class="tbl"><table>
+    <thead><tr><th>Name</th><th>Code</th><th>School</th><th>Status</th></tr></thead>
+    <tbody>${allD.map(dpt=>`<tr><td>
+  <strong style="cursor:pointer;color:#818cf8"
+          onclick="viewDepartment(${dpt.id})">
+    ${dpt.name}
+  </strong>
+</td><td>${dpt.code||'-'}</td>
+    <td>${dpt.sn}</td><td><span class="bdg dok">Active</span></td></tr>`).join('')}
+    </tbody></table></div>`:'<div class="empty">No departments yet</div>';
+}
+
+// PENDING PREVIEW
+async function loadPP(){
+  const r=await GET('/admin/students/pending');const l=r?.data||[];
+  const el=document.getElementById('pp');
+  if(!l.length){el.innerHTML='<div class="empty">No pending approvals 🎉</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Roll No</th><th>Dept</th><th>Registered</th><th>Action</th></tr></thead><tbody>
+    ${l.slice(0,5).map(s=>`<tr><td><strong>${s.name}</strong></td><td>${s.email}</td>
+    <td>${s.rollNumber||'-'}</td><td>${s.department?.name||'-'}</td><td>${ta(s.createdAt)}</td>
+    <td><button class="btn bok bsm" onclick="approveSt(${s.id},this)">✅ Approve</button></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+async function approveSt(id,btn){
+  if(btn){btn.disabled=true;btn.textContent='…';}
+  const r=await PATCH(`/admin/students/${id}/approve`);
+  if(r?.success){toast('Student approved!','s');loadPP();loadAnalytics();
+    if(document.getElementById('tab-approvals').style.display!=='none')loadApprovals();}
+  else if(btn){btn.disabled=false;btn.textContent='✅ Approve';}
+}
+
+// APPROVALS TAB
+async function loadApprovals(){
+  const r=await GET('/admin/students/pending');const l=r?.data||[];
+  const el=document.getElementById('apt');
+  if(!l.length){el.innerHTML='<div class="empty">No pending approvals 🎉</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Roll No</th><th>Dept</th><th>Section</th><th>Registered</th><th>Action</th></tr></thead><tbody>
+    ${l.map(s=>`<tr><td><strong>${s.name}</strong></td><td>${s.email}</td>
+    <td>${s.rollNumber||'-'}</td><td>${s.department?.name||'-'}</td><td>${s.section?.name||'-'}</td>
+    <td>${fd(s.createdAt)}</td>
+    <td><button class="btn bok bsm" onclick="approveSt(${s.id},this)">✅ Approve</button></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+// USERS TAB
+async function loadUsers(){
+  const role=document.getElementById('rf')?.value||'';
+  const url=role?`/admin/staff?role=${role}`:'/admin/users';
+  const r=await GET(url);const l=r?.data||[];
+  const el=document.getElementById('utbl');
+  if(!l.length){el.innerHTML='<div class="empty">No users found</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Dept</th><th>Status</th><th>Joined</th><th>Action</th></tr></thead><tbody>
+    ${l.map(u=>`<tr><td><strong>${u.name}</strong></td><td>${u.email}</td><td>${rb(u.role)}</td>
+    <td>${u.department?.name||'-'}</td>
+    <td><span class="bdg ${u.isApproved?'dok':'dwn'}">${u.isApproved?'Active':'Pending'}</span></td>
+    <td>${fd(u.createdAt)}</td>
+    <td><button class="btn ${u.isActive?'bdn':'bok'} bsm" onclick="toggleU(${u.id},this)">${u.isActive?'Disable':'Enable'}</button></td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+async function toggleU(id,btn){
+  btn.disabled=true;const r=await PATCH(`/admin/users/${id}/toggle-status`);
+  if(r?.success){toast('Status updated','s');loadUsers();}else btn.disabled=false;
+}
+
+// LOGS TAB
+async function loadLogs(){
+  const r=await GET('/admin/activity-logs?size=50');const l=r?.data?.content||[];
+  const el=document.getElementById('ltbl');
+  if(!l.length){el.innerHTML='<div class="empty">No activity logs</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr><th>Action</th><th>User</th><th>Details</th><th>Entity</th><th>Time</th></tr></thead><tbody>
+    ${l.map(lg=>`<tr><td><strong>${(lg.action||'').replace(/_/g,' ')}</strong></td>
+    <td>${lg.user?.name||'System'}</td><td>${lg.details||'-'}</td>
+    <td>${lg.entityType||'-'}${lg.entityId?' #'+lg.entityId:''}</td>
+    <td>${ta(lg.createdAt)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
+// LOG PREVIEW
+async function loadLP(){
+  const r=await GET('/admin/activity-logs?size=8');const l=r?.data?.content||[];
+  const el=document.getElementById('lp');
+  if(!l.length){el.innerHTML='<div class="empty">No recent activity</div>';return;}
+  el.innerHTML=`<div class="tl">${l.map(lg=>`<div class="tli">
+    <div class="tlt">${ta(lg.createdAt)}${lg.user?' · '+lg.user.name:''}</div>
+    <div class="tln">${(lg.action||'').replace(/_/g,' ')}</div>
+    <div class="tld">${lg.details||''}</div></div>`).join('')}</div>`;
+}
+
+// SCHOOLS
+let _schools=[];
+async function loadSchools(){
+  const r=await GET('/admin/schools');_schools=r?.data||[];
+  ['dcs','secs','sts'].forEach(id=>{
+    const s=document.getElementById(id);if(!s)return;
+    s.innerHTML='<option value="">Select School</option>';
+    _schools.forEach(x=>{const o=document.createElement('option');o.value=x.id;o.textContent=x.name;s.appendChild(o);});
+  });
+}
+async function createSchool(){
+  const name=document.getElementById('sn').value.trim();
+  const code=document.getElementById('sc').value.trim();
+  const desc=document.getElementById('sd').value.trim();
+  if(!name){toast('School name required','w');return;}
+  const r=await POST('/admin/schools',{name,code,description:desc});
+  if(r?.data){toast('School created! ','s');closeM('sm');
+    document.getElementById('sn').value='';document.getElementById('sc').value='';document.getElementById('sd').value='';
+    loadSchools();loadAnalytics();}
+}
+async function createDept(){
+  const sid=document.getElementById('dcs').value;
+  const name=document.getElementById('dn').value.trim();
+  const code=document.getElementById('dc').value.trim();
+  const desc=document.getElementById('dd').value.trim();
+  if(!sid){toast('Select a school','w');return;}
+  if(!name){toast('Department name required','w');return;}
+  const r=await POST(`/admin/schools/${sid}/departments`,{name,code,description:desc});
+  if(r?.data){toast('Department created!','s');closeM('dm');
+    document.getElementById('dn').value='';document.getElementById('dc').value='';loadAnalytics();}
+}
+async function loadD4S(sid){
+  if(!sid)return;const r=await GET(`/admin/schools/${sid}/departments`);
+  const s=document.getElementById('secd');s.innerHTML='<option value="">Select Department</option>';
+  (r?.data||[]).forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name;s.appendChild(o);});
+}
+async function createSec(){
+  const did=document.getElementById('secd').value;
+  const name=document.getElementById('secn').value.trim();
+  const yr=document.getElementById('secy').value.trim();
+  const mn=parseInt(document.getElementById('secmn').value)||2;
+  const mx=parseInt(document.getElementById('secmx').value)||4;
+  if(!did){toast('Select a department','w');return;}
+  if(!name){toast('Section name required','w');return;}
+  const r=await POST(`/admin/departments/${did}/sections`,{name,academicYear:yr,minTeamSize:mn,maxTeamSize:mx});
+  if(r?.data){toast('Section created!','s');closeM('secm');document.getElementById('secn').value='';}
+}
+async function loadD4St(sid){
+  if(!sid)return;const r=await GET(`/admin/schools/${sid}/departments`);
+  const s=document.getElementById('std');s.innerHTML='<option value="">Select Department</option>';
+  (r?.data||[]).forEach(d=>{const o=document.createElement('option');o.value=d.id;o.textContent=d.name;s.appendChild(o);});
+}
+async function createStaff(){
+  const name=document.getElementById('stn').value.trim();
+  const email=document.getElementById('ste').value.trim();
+  const pass=document.getElementById('stp').value;
+  const role=document.getElementById('str').value;
+  const sid=document.getElementById('sts').value||null;
+  const did=document.getElementById('std').value||null;
+  const fid=document.getElementById('stf').value.trim();
+  const dsg=document.getElementById('stg').value.trim();
+  if(!name||!email||!pass||!role){toast('Fill all required fields','w');return;}
+  if(pass.length<8){toast('Password min 8 characters','w');return;}
+  const r=await POST('/admin/staff',{name,email,password:pass,role,schoolId:sid?+sid:null,departmentId:did?+did:null,facultyId:fid,designation:dsg});
+  if(r?.data){toast('Staff added!','s');closeM('stm');
+    ['stn','ste','stp','stf','stg'].forEach(id=>document.getElementById(id).value='');loadAnalytics();}
+}
+
+// MODAL
+function openM(id){loadSchools();document.getElementById(id).classList.add('show');}
+function closeM(id){document.getElementById(id).classList.remove('show');}
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('show');}));
+
+// INIT
+document.addEventListener('DOMContentLoaded',()=>{
+  loadAnalytics();loadPP();loadLP();loadNC();loadSchools();
+});
+</script>
+</body>
+</html>

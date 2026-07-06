@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusSync — Anurag University</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#6366f1;--primary-dark:#4f46e5;--primary-light:#818cf8;
+  --secondary:#14b8a6;--danger:#ef4444;--success:#22c55e;--warning:#f97316;
+  --bg:#0f0f1a;--card:rgba(255,255,255,0.04);--input:rgba(255,255,255,0.07);
+  --text:#f1f5f9;--muted:#94a3b8;--subtle:#64748b;
+  --border:rgba(255,255,255,0.09);--glow:rgba(99,102,241,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem;}
+body::before{content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse at 15% 15%,rgba(99,102,241,.18) 0%,transparent 55%),
+             radial-gradient(ellipse at 85% 85%,rgba(20,184,166,.12) 0%,transparent 55%);
+  pointer-events:none;z-index:0;}
+
+.card{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;
+  width:100%;max-width:920px;min-height:560px;
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);border-radius:24px;
+  overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.65);}
+
+/* LEFT */
+.left{background:linear-gradient(140deg,#0d0d1f 0%,#160d35 50%,#071525 100%);
+  padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;}
+.left::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 35%,rgba(99,102,241,.3) 0%,transparent 60%),
+             radial-gradient(ellipse at 75% 75%,rgba(20,184,166,.18) 0%,transparent 55%);
+  pointer-events:none;}
+.left>*{position:relative;z-index:1;}
+
+.logo{display:flex;align-items:center;gap:.75rem;}
+.logo-box{width:42px;height:42px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.1rem;color:#fff;
+  box-shadow:0 6px 18px rgba(99,102,241,.55);}
+.logo-name{font-size:1.35rem;font-weight:800;}
+.logo-uni{font-size:.7rem;color:var(--muted);}
+
+.tagline h2{font-size:1.65rem;font-weight:700;line-height:1.35;margin-bottom:.65rem;}
+.tagline p{color:var(--muted);font-size:.85rem;line-height:1.65;}
+
+.stats{display:flex;gap:1.5rem;}
+.stat .n{font-size:1.5rem;font-weight:800;color:var(--primary-light);}
+.stat .l{font-size:.65rem;color:var(--subtle);text-transform:uppercase;letter-spacing:.06em;}
+
+/* RIGHT */
+.right{padding:2.5rem;display:flex;flex-direction:column;justify-content:center;
+  background:rgba(10,10,22,.7);}
+.right h3{font-size:1.4rem;font-weight:700;margin-bottom:.2rem;}
+.sub{color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;}
+
+/* Tabs */
+.tabs{display:flex;background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:8px;padding:3px;margin-bottom:1.4rem;gap:3px;}
+.tab{flex:1;padding:.42rem;border-radius:6px;border:none;cursor:pointer;
+  font-size:.8rem;font-weight:600;background:none;color:var(--subtle);
+  transition:all .2s;font-family:'Inter',sans-serif;}
+.tab.on{background:var(--primary);color:#fff;}
+
+/* Panels */
+.panel{display:none;}
+.panel.on{display:block;}
+
+/* Form */
+.fg{margin-bottom:.9rem;}
+.fl{display:block;font-size:.75rem;font-weight:600;color:var(--muted);margin-bottom:.35rem;}
+.fc{width:100%;background:var(--input);border:1px solid var(--border);border-radius:8px;
+  padding:.58rem .85rem;color:var(--text);font-size:.875rem;
+  font-family:'Inter',sans-serif;outline:none;transition:all .2s;}
+.fc:focus{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 3px var(--glow);}
+.fc::placeholder{color:var(--subtle);}
+select.fc{cursor:pointer;}
+select.fc option{background:#1a1a2e;color:var(--text);}
+
+/* Button */
+.btn{width:100%;padding:.62rem;border-radius:8px;border:none;
+  font-size:.9rem;font-weight:700;font-family:'Inter',sans-serif;
+  cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;}
+.btn-p{background:var(--primary);color:#fff;}
+.btn-p:hover{background:var(--primary-dark);box-shadow:0 4px 18px rgba(99,102,241,.5);}
+.btn:disabled{opacity:.55;cursor:not-allowed;}
+
+.hint{text-align:center;margin-top:.85rem;font-size:.8rem;color:var(--subtle);}
+.hint a{color:var(--primary-light);cursor:pointer;}
+
+/* Toast */
+#toasts{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;
+  display:flex;flex-direction:column;gap:.45rem;}
+.toast{background:#1c1c2e;border:1px solid var(--border);border-radius:10px;
+  padding:.8rem 1rem;display:flex;align-items:center;gap:.65rem;
+  min-width:260px;max-width:360px;font-size:.85rem;
+  box-shadow:0 8px 30px rgba(0,0,0,.55);animation:tin .3s ease;}
+.toast.s{border-left:3px solid var(--success);}
+.toast.e{border-left:3px solid var(--danger);}
+.toast.w{border-left:3px solid var(--warning);}
+.toast.i{border-left:3px solid var(--primary);}
+.tx{cursor:pointer;color:var(--subtle);margin-left:auto;}
+@keyframes tin{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.3);
+  border-top-color:#fff;border-radius:50%;animation:sp .65s linear infinite;display:inline-block;}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media(max-width:720px){.card{grid-template-columns:1fr}.left{display:none}
+  .right{padding:2rem 1.25rem}}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="logo">
+      <div class="logo-box">CS</div>
+      <div>
+        <div class="logo-name">CampusSync</div>
+        <div class="logo-uni">Anurag University</div>
+      </div>
+    </div>
+    <div class="tagline">
+      <h2>Manage Projects.<br>Track Progress.<br>Achieve Excellence.</h2>
+      <p>A unified platform for students, faculty, and administrators to collaborate on academic projects seamlessly.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">6</div><div class="l">Schools</div></div>
+      <div class="stat"><div class="n">30+</div><div class="l">Departments</div></div>
+      <div class="stat"><div class="n">5K+</div><div class="l">Students</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <h3>Welcome back 👋</h3>
+    <p class="sub">Sign in to your CampusSync account</p>
+
+    <div class="tabs">
+      <button class="tab on" onclick="go('login')">Sign In</button>
+      <button class="tab" onclick="go('reg')">Register</button>
+    </div>
+
+    <!-- LOGIN PANEL -->
+    <div class="panel on" id="p-login">
+      <div class="fg">
+        <label class="fl">Email Address</label>
+        <input type="email" id="l-email" class="fc"
+               placeholder="admin@anurag.edu.in" autocomplete="email">
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <input type="password" id="l-pass" class="fc"
+               placeholder="Enter password" autocomplete="current-password">
+      </div>
+      <button class="btn btn-p" id="l-btn" onclick="doLogin()">Sign In</button>
+    </div>
+
+    <!-- REGISTER PANEL -->
+    <div class="panel" id="p-reg">
+      <div class="fg">
+        <label class="fl">Full Name</label>
+        <input type="text" id="r-name" class="fc" placeholder="Your full name">
+      </div>
+      <div class="fg">
+        <label class="fl">Email</label>
+        <input type="email" id="r-email" class="fc" placeholder="you@anurag.edu.in">
+      </div>
+      <div class="fg">
+        <label class="fl">Roll Number</label>
+        <input type="text" id="r-roll" class="fc" placeholder="22771A0501">
+      </div>
+      <div class="fg">
+        <label class="fl">Department</label>
+        <select id="r-dept" class="fc" onchange="loadSections(this.value)">
+          <option value="">Select Department</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Section</label>
+        <select id="r-sec" class="fc">
+          <option value="">Select Section</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label class="fl">Password</label>
+        <input type="password" id="r-pass" class="fc" placeholder="Min 8 characters">
+      </div>
+      <button class="btn btn-p" id="r-btn" onclick="doReg()">Create Account</button>
+      <div class="hint">Already have an account? <a onclick="go('login')">Sign In</a></div>
+    </div>
+
+  </div>
+</div>
+<div id="toasts"></div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────────
+const BASE = '/api';
+
+// ── HELPERS ─────────────────────────────────────────────
+function toast(msg, t='i', ms=4000){
+  const c=document.getElementById('toasts');
+  const icons={s:'✅',e:'❌',w:'⚠️',i:'ℹ️'};
+  const d=document.createElement('div');
+  d.className='toast '+t;
+  d.innerHTML=`<span>${icons[t]||'ℹ️'}</span>
+    <span style="flex:1">${msg}</span>
+    <span class="tx" onclick="this.parentElement.remove()">✕</span>`;
+  c.appendChild(d);
+  setTimeout(()=>d.remove(),ms);
+}
+
+async function http(method,url,body){
+  const h={'Content-Type':'application/json'};
+  const tk=localStorage.getItem('cs_token');
+  if(tk && !publicUrls.includes(url)){
+    h['Authorization']='Bearer '+tk;
+  }
+  try{
+    const r=await fetch(BASE+url,{method,headers:h,body:body?JSON.stringify(body):undefined});
+    const j=await r.json();
+    if(!r.ok){toast(j.message||'Error','e');return null;}
+    return j;
+  }catch(err){
+    toast('Cannot reach server. Is Spring Boot running?','e');
+    return null;
+  }
+}
+
+function dash(role){
+  return {
+    SUPER_ADMIN:'/api/pages/admin/dashboard.html',
+    SCHOOL_DEAN:'/api/pages/dean/dashboard.html',
+    HOD:'/api/pages/hod/dashboard.html',
+    CLASS_INCHARGE:'/api/pages/classincharge/dashboard.html',
+    FACULTY:'/api/pages/faculty/dashboard.html',
+    STUDENT:'/api/pages/student/dashboard.html'
+  }[role]||'/api/index.html';
+}
+// ── TABS ────────────────────────────────────────────────
+function go(tab){
+  document.querySelectorAll('.tab').forEach((b,i)=>
+    b.classList.toggle('on',(i===0&&tab==='login')||(i===1&&tab==='reg')));
+  document.getElementById('p-login').classList.toggle('on',tab==='login');
+  document.getElementById('p-reg').classList.toggle('on',tab==='reg');
+  if(tab==='reg') loadDepts();
+}
+
+// ── LOGIN ───────────────────────────────────────────────
+async function doLogin(){
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  if(!email){toast('Enter your email','w');return;}
+  if(!pass){toast('Enter your password','w');return;}
+
+  const btn=document.getElementById('l-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span> Signing in…';
+
+  const res=await http('POST','/auth/login',{email,password:pass});
+  btn.disabled=false;
+  btn.innerHTML='Sign In';
+
+  if(res&&res.data){
+    const u=res.data;
+    if(u.role==='STUDENT'&&!u.isApproved){
+      toast('Account pending admin approval','w');return;
+    }
+    localStorage.setItem('cs_token',u.token);
+    localStorage.setItem('cs_role',u.role);
+    localStorage.setItem('cs_user',JSON.stringify(u));
+    toast('Welcome '+u.name+'! 👋','s');
+    setTimeout(()=>location.href=dash(u.role),700);
+  }
+}
+
+// ── REGISTER ────────────────────────────────────────────
+async function loadDepts(){
+  const r=await http('GET','/schools/public');
+  if(!r?.data?.length){toast('No schools found. Ask admin to add schools.','w');return;}
+  const sid=r.data[0].id;
+  const d=await http('GET','/departments/public/'+sid);
+  const sel=document.getElementById('r-dept');
+  sel.innerHTML='<option value="">Select Department</option>';
+  (d?.data||[]).forEach(x=>{
+    const o=document.createElement('option');
+    o.value=x.id;o.textContent=x.name;sel.appendChild(o);
+  });
+}
+
+async function loadSections(did){
+  if(!did)return;
+  const r=await http('GET','/sections/public/'+did);
+  const sel=document.getElementById('r-sec');
+  sel.innerHTML='<option value="">Select Section</option>';
+  (r?.data||[]).forEach(s=>{
+    const o=document.createElement('option');
+    o.value=s.id;
+    o.textContent=s.name+(s.academicYear?' ('+s.academicYear+')':'');
+    sel.appendChild(o);
+  });
+}
+
+async function doReg(){
+  const name=document.getElementById('r-name').value.trim();
+  const email=document.getElementById('r-email').value.trim();
+  const roll=document.getElementById('r-roll').value.trim();
+  const pass=document.getElementById('r-pass').value;
+  const did=document.getElementById('r-dept').value;
+  const sid=document.getElementById('r-sec').value;
+  if(!name){toast('Enter your name','w');return;}
+  if(!email){toast('Enter your email','w');return;}
+  if(!roll){toast('Enter roll number','w');return;}
+  if(!pass||pass.length<8){toast('Password min 8 characters','w');return;}
+
+  const btn=document.getElementById('r-btn');
+  btn.disabled=true;
+  btn.innerHTML='<span class="spin"></span> Registering…';
+
+  const res=await http('POST','/auth/register',{
+    name,email,password:pass,rollNumber:roll,
+    departmentId:did?+did:null,
+    sectionId:sid?+sid:null
+  });
+  btn.disabled=false;
+  btn.innerHTML='Create Account';
+  if(res?.success){
+    toast('Registered! Awaiting admin approval','s');
+    setTimeout(()=>go('login'),1800);
+  }
+}
+
+// ── AUTO REDIRECT ────────────────────────────────────────
+const role=localStorage.getItem('cs_role');
+const token=localStorage.getItem('cs_token');
+if(token&&role) location.href=dash(role);
+
+// ── ENTER KEY ────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter')return;
+  if(document.getElementById('p-login').classList.contains('on')) doLogin();
+  else doReg();
+});
+</script>
+</body>
+</html>

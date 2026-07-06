@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Search — CampusSync</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#6366f1;--pd:#4f46e5;--pl:#818cf8;--sec:#14b8a6;--d:#ef4444;--ok:#22c55e;--w:#f97316;--inf:#3b82f6;--bg:#0f0f1a;--c:rgba(255,255,255,.04);--c2:rgba(255,255,255,.07);--g:rgba(255,255,255,.05);--inp:rgba(255,255,255,.07);--tx:#f1f5f9;--mt:#94a3b8;--sb:#64748b;--br:rgba(255,255,255,.09);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(20,184,166,.08) 0%,transparent 50%);pointer-events:none;z-index:0;}
+aside{position:fixed;top:0;left:0;width:260px;height:100vh;background:rgba(15,15,26,.97);backdrop-filter:blur(20px);border-right:1px solid var(--br);display:flex;flex-direction:column;z-index:1000;overflow-y:auto;}
+.sbl{display:flex;align-items:center;gap:.75rem;padding:1.2rem 1rem;border-bottom:1px solid var(--br);}
+.lbx{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--sec));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;}
+.lnm{font-weight:700;font-size:.95rem;}.lsb{font-size:.65rem;color:var(--sb);}
+nav{flex:1;padding:.65rem;}
+.nl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--sb);padding:.6rem .7rem .2rem;}
+a.ni{display:flex;align-items:center;gap:.6rem;padding:.52rem .7rem;border-radius:8px;cursor:pointer;color:var(--mt);font-size:.82rem;font-weight:500;transition:all .2s;margin-bottom:2px;text-decoration:none;}
+a.ni:hover{background:var(--g);color:var(--tx);}
+a.ni.on{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.sft{padding:.8rem;border-top:1px solid var(--br);}
+.sfu{display:flex;align-items:center;gap:.6rem;padding:.4rem;border-radius:8px;margin-bottom:.5rem;}
+.av{border-radius:50%;background:linear-gradient(135deg,var(--p),var(--sec));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;width:32px;height:32px;font-size:.78rem;}
+.un{font-size:.78rem;font-weight:600;}.ur{font-size:.65rem;color:var(--sb);}
+.main{margin-left:260px;min-height:100vh;position:relative;z-index:1;}
+.tbar{position:sticky;top:0;height:64px;background:rgba(15,15,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--br);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;z-index:900;}
+.tbt{font-size:1.05rem;font-weight:600;flex:1;}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--br);background:var(--g);color:var(--mt);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;font-size:1rem;}
+.ib:hover{background:var(--c2);color:var(--tx);}
+.nbc{position:absolute;top:-4px;right:-4px;background:var(--d);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.ct{padding:1.5rem;}
+.ph{margin-bottom:1.5rem;}.ph h1{font-size:1.5rem;font-weight:700;}.ph p{color:var(--mt);font-size:.85rem;margin-top:.2rem;}
+.card{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.2rem;}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .85rem;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;outline:none;text-decoration:none;font-family:'Inter',sans-serif;}
+.bsm{padding:.28rem .6rem;font-size:.73rem;}
+.bp{background:var(--p);color:#fff;}.bp:hover{background:var(--pd);}
+.bss{background:var(--g);border:1px solid var(--br);color:var(--tx);}.bss:hover{background:var(--c2);}
+.wf{width:100%;justify-content:center;}
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;}
+.dok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.2);}
+.dwn{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.2);}
+.ddn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.2);}
+.din{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
+.dmt{background:rgba(100,116,139,.15);color:var(--mt);border:1px solid rgba(100,116,139,.2);}
+.dpr{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.prog{height:6px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;}
+.progb{height:100%;border-radius:10px;transition:width .6s;}
+.search-bar{display:flex;gap:.75rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.fc{background:var(--inp);border:1px solid var(--br);border-radius:8px;padding:.55rem .85rem;color:var(--tx);font-size:.875rem;font-family:'Inter',sans-serif;outline:none;transition:all .2s;}
+.fc:focus{border-color:rgba(99,102,241,.6);box-shadow:0 0 0 3px rgba(99,102,241,.1);}
+.fc::placeholder{color:var(--sb);}
+select.fc option{background:#1a1a2e;color:var(--tx);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.25rem;}
+.proj-card{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.25rem;transition:all .2s;cursor:pointer;}
+.proj-card:hover{background:var(--c2);border-color:rgba(99,102,241,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.proj-title{font-size:1rem;font-weight:700;margin-bottom:.35rem;}
+.proj-meta{font-size:.75rem;color:var(--sb);margin-bottom:.75rem;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.75rem;}
+.tag{background:rgba(99,102,241,.1);color:var(--pl);border:1px solid rgba(99,102,241,.15);border-radius:20px;padding:2px 9px;font-size:.68rem;font-weight:600;}
+.tag.tech{background:rgba(20,184,166,.1);color:#2dd4bf;border-color:rgba(20,184,166,.15);}
+.tag.domain{background:rgba(245,158,11,.1);color:#fbbf24;border-color:rgba(245,158,11,.15);}
+.proj-team{display:flex;align-items:center;gap:.5rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--br);}
+.mem-av{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--sec));display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;color:#fff;flex-shrink:0;}
+.fxb{display:flex;align-items:center;justify-content:space-between;}
+.fx{display:flex;align-items:center;}.gap1{gap:.5rem;}
+.mt2{margin-top:1.2rem;}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;}
+.ov.show{opacity:1;pointer-events:all;}
+.modal{background:#13131f;border:1px solid var(--br);border-radius:20px;width:100%;max-width:700px;max-height:90vh;overflow-y:auto;transform:scale(.95) translateY(10px);transition:transform .2s;}
+.ov.show .modal{transform:scale(1) translateY(0);}
+.mh{display:flex;align-items:center;padding:1.25rem 1.5rem;border-bottom:1px solid var(--br);}
+.mht{font-weight:700;font-size:1.05rem;flex:1;}
+.mx{width:28px;height:28px;border-radius:6px;background:var(--g);border:1px solid var(--br);color:var(--mt);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;}
+.mx:hover{background:rgba(239,68,68,.15);color:var(--d);}
+.mb{padding:1.5rem;}
+.sec-title{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sb);margin-bottom:.75rem;margin-top:1.25rem;}
+.sec-title:first-child{margin-top:0;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:1rem;}
+.info-item label{font-size:.72rem;color:var(--sb);display:block;margin-bottom:.2rem;}
+.info-item div{font-size:.88rem;font-weight:500;}
+.file-item{display:flex;align-items:center;gap:.85rem;padding:.75rem;background:var(--g);border-radius:10px;margin-bottom:.5rem;border:1px solid var(--br);}
+.file-icon{font-size:1.4rem;}
+.mem-row{display:flex;align-items:center;gap:.75rem;padding:.6rem;background:var(--g);border-radius:10px;margin-bottom:.45rem;}
+.ndd{position:absolute;top:44px;right:0;width:320px;background:#1a1a2e;border:1px solid var(--br);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:1500;display:none;max-height:420px;overflow-y:auto;}
+.ndd.show{display:block;}
+.nhd{display:flex;align-items:center;padding:.85rem 1rem;border-bottom:1px solid var(--br);font-weight:700;font-size:.88rem;}
+.nit{display:flex;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);}
+.nio{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,.15);color:var(--pl);}
+.ntt{font-size:.78rem;font-weight:600;color:var(--tx);}
+.ntm{font-size:.73rem;color:var(--mt);}
+.ntme{font-size:.67rem;color:var(--sb);margin-top:2px;}
+#toasts{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;display:flex;flex-direction:column;gap:.45rem;}
+.toast{background:#1c1c2e;border:1px solid var(--br);border-radius:10px;padding:.78rem .95rem;display:flex;align-items:center;gap:.6rem;min-width:255px;max-width:350px;font-size:.83rem;box-shadow:0 8px 30px rgba(0,0,0,.55);animation:tin .3s ease;}
+.toast.s{border-left:3px solid var(--ok);}.toast.e{border-left:3px solid var(--d);}.toast.w{border-left:3px solid var(--w);}.toast.i{border-left:3px solid var(--p);}
+.tcl{cursor:pointer;color:var(--sb);margin-left:auto;}
+@keyframes tin{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+.spin{width:28px;height:28px;border:3px solid rgba(99,102,241,.2);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite;margin:auto;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{color:var(--sb);text-align:center;padding:3rem;font-size:.9rem;}
+@media(max-width:900px){aside{transform:translateX(-100%);}.main{margin-left:0;}.proj-grid{grid-template-columns:1fr;}.info-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<aside id="sidebar">
+  <div class="sbl">
+    <div class="lbx">CS</div>
+    <div><div class="lnm">CampusSync</div><div class="lsb" id="role-label">Portal</div></div>
+  </div>
+  <nav id="sidebar-nav">
+    <!-- Dynamic based on role -->
+  </nav>
+  <div class="sft">
+    <div class="sfu">
+      <div class="av" id="sav">U</div>
+      <div><div class="un" id="snm">User</div><div class="ur" id="srole">Role</div></div>
+    </div>
+    <button class="btn bss wf" style="font-size:.76rem;padding:.36rem;" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="tbar">
+    <button class="ib" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="tbt">🔍 Project Search & Directory</div>
+    <div class="fx gap1">
+      <div style="position:relative">
+        <button class="ib" id="nbn">🔔<span class="nbc" id="nct" style="display:none">0</span></button>
+        <div class="ndd" id="ndd">
+          <div class="nhd">Notifications<button class="btn bss bsm" style="margin-left:auto;font-size:.67rem" onclick="markRead()">Mark all read</button></div>
+          <div id="nlist"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+      <button class="btn bss bsm" onclick="goBack()">← Back to Dashboard</button>
+    </div>
+  </header>
+
+  <div class="ct">
+    <div class="ph">
+      <h1>🔍 Project Directory</h1>
+      <p>Search and explore all projects — filter by department, section, semester, status, technology</p>
+    </div>
+
+    <!-- SEARCH & FILTERS -->
+    <div class="search-bar">
+      <input id="q" class="fc" style="flex:1;min-width:220px" placeholder="🔍 Search by title, technology, team name, student name…" oninput="filterProjects()">
+      <select id="f-dept" class="fc" onchange="filterProjects()">
+        <option value="">All Departments</option>
+      </select>
+      <select id="f-status" class="fc" onchange="filterProjects()">
+        <option value="">All Status</option>
+        <option value="DRAFT">Draft</option>
+        <option value="SUBMITTED">Submitted</option>
+        <option value="APPROVED">Approved</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="COMPLETED">Completed</option>
+      </select>
+      <select id="f-domain" class="fc" onchange="filterProjects()">
+        <option value="">All Domains</option>
+        <option value="Web Development">Web Development</option>
+        <option value="AI/ML">AI / ML</option>
+        <option value="Mobile App">Mobile App</option>
+        <option value="IoT">IoT</option>
+        <option value="Cloud Computing">Cloud Computing</option>
+        <option value="Cybersecurity">Cybersecurity</option>
+        <option value="Data Science">Data Science</option>
+        <option value="Blockchain">Blockchain</option>
+      </select>
+      <button class="btn bss" onclick="clearFilters()">✕ Clear</button>
+    </div>
+
+    <!-- STATS ROW -->
+    <div style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap">
+      <div style="background:var(--c);border:1px solid var(--br);border-radius:10px;padding:.75rem 1.25rem;display:flex;gap:.75rem;align-items:center">
+        <span style="font-size:1.4rem;font-weight:800;color:var(--pl)" id="count-total">0</span>
+        <span style="font-size:.78rem;color:var(--sb)">Total Projects</span>
+      </div>
+      <div style="background:var(--c);border:1px solid var(--br);border-radius:10px;padding:.75rem 1.25rem;display:flex;gap:.75rem;align-items:center">
+        <span style="font-size:1.4rem;font-weight:800;color:#4ade80" id="count-approved">0</span>
+        <span style="font-size:.78rem;color:var(--sb)">Approved</span>
+      </div>
+      <div style="background:var(--c);border:1px solid var(--br);border-radius:10px;padding:.75rem 1.25rem;display:flex;gap:.75rem;align-items:center">
+        <span style="font-size:1.4rem;font-weight:800;color:#60a5fa" id="count-submitted">0</span>
+        <span style="font-size:.78rem;color:var(--sb)">Under Review</span>
+      </div>
+      <div style="background:var(--c);border:1px solid var(--br);border-radius:10px;padding:.75rem 1.25rem;display:flex;gap:.75rem;align-items:center">
+        <span style="font-size:1.4rem;font-weight:800;color:#fbbf24" id="count-showing">0</span>
+        <span style="font-size:.78rem;color:var(--sb)">Showing</span>
+      </div>
+    </div>
+
+    <!-- PROJECT GRID -->
+    <div id="proj-grid" class="proj-grid">
+      <div class="fx" style="height:200px;justify-content:center;grid-column:1/-1"><div class="spin"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="ov" id="proj-modal">
+  <div class="modal">
+    <div class="mh">
+      <div class="mht" id="modal-title">Project Details</div>
+      <button class="mx" onclick="closeModal()">✕</button>
+    </div>
+    <div class="mb" id="modal-body">Loading…</div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script>
+const BASE='/api'; // relative path, works locally and hosted
+const _u=JSON.parse(localStorage.getItem('cs_user')||'null');
+const _tk=localStorage.getItem('cs_token');
+if(!_tk||!_u){location.href='/index.html';}
+
+// Setup sidebar based on role
+document.getElementById('snm').textContent=_u?.name||'User';
+document.getElementById('sav').textContent=(_u?.name||'U')[0].toUpperCase();
+document.getElementById('srole').textContent=(_u?.role||'').replace(/_/g,' ');
+document.getElementById('role-label').textContent=(_u?.role||'').replace(/_/g,' ');
+
+const dashUrls={SUPER_ADMIN:'/pages/admin/dashboard.html',SCHOOL_DEAN:'/pages/dean/dashboard.html',
+  HOD:'/pages/hod/dashboard.html',CLASS_INCHARGE:'/pages/classincharge/dashboard.html',
+  FACULTY:'/pages/faculty/dashboard.html',STUDENT:'/pages/student/dashboard.html'};
+
+// Build sidebar nav based on role
+const navItems={
+  STUDENT:`<div class="nl">Navigation</div>
+    <a href="/pages/student/dashboard.html" class="ni">🏠 Dashboard</a>
+    <a href="/api/project_search.html" class="ni on">🔍 Search Projects</a>
+    <a href="/pages/student/dashboard.html" class="ni">👥 My Team</a>
+    <a href="/pages/student/dashboard.html" class="ni">📁 My Project</a>`,
+  FACULTY:`<div class="nl">Navigation</div>
+    <a href="/pages/faculty/dashboard.html" class="ni">🏠 Dashboard</a>
+    <a href="/api/project_search.html" class="ni on">🔍 Search Projects</a>
+    <a href="/pages/faculty/dashboard.html" class="ni">👥 My Teams</a>`,
+  HOD:`<div class="nl">Navigation</div>
+    <a href="/pages/hod/dashboard.html" class="ni">🏠 Dashboard</a>
+    <a href="/api/project_search.html" class="ni on">🔍 Search Projects</a>
+    <a href="/pages/hod/dashboard.html" class="ni">📁 All Projects</a>`,
+  SCHOOL_DEAN:`<div class="nl">Navigation</div>
+    <a href="/pages/dean/dashboard.html" class="ni">🏠 Dashboard</a>
+    <a href="/api/project_search.html" class="ni on">🔍 Search Projects</a>`,
+  CLASS_INCHARGE:`<div class="nl">Navigation</div>
+    <a href="/pages/classincharge/dashboard.html" class="ni">🏠 Dashboard</a>
+    <a href="/api/project_search.html" class="ni on">🔍 Search Projects</a>`,
+  SUPER_ADMIN:`<div class="nl">Navigation</div>
+    <a href="/pages/admin/dashboard.html" class="ni">🏠 Dashboard</a>
+    <a href="/api/project_search.html" class="ni on">🔍 Search Projects</a>`
+};
+document.getElementById('sidebar-nav').innerHTML=navItems[_u?.role]||'';
+
+function goBack(){location.href=dashUrls[_u?.role]||'/index.html';}
+function doLogout(){localStorage.clear();location.href='/index.html';}
+
+async function api(m,u,b){
+  try{const r=await fetch(BASE+u,{method:m,headers:{'Content-Type':'application/json','Authorization':'Bearer '+_tk},body:b?JSON.stringify(b):undefined});
+    const j=await r.json();if(!r.ok){toast(j.message||'Error','e');return null;}return j;}
+  catch(e){toast('Server error','e');return null;}
+}
+const GET=u=>api('GET',u);
+const PATCH=(u,b)=>api('PATCH',u,b);
+
+function toast(msg,t='i',ms=4000){
+  const c=document.getElementById('toasts');const ic={s:'✅',e:'❌',w:'⚠️',i:'ℹ️'};
+  const d=document.createElement('div');d.className='toast '+t;
+  d.innerHTML=`<span>${ic[t]}</span><span style="flex:1">${msg}</span><span class="tcl" onclick="this.parentElement.remove()">✕</span>`;
+  c.appendChild(d);setTimeout(()=>d.remove(),ms);
+}
+function ta(s){if(!s)return'-';const d=new Date(s),n=new Date(),df=Math.floor((n-d)/1000);
+  if(df<60)return'just now';if(df<3600)return Math.floor(df/60)+'m ago';
+  if(df<86400)return Math.floor(df/3600)+'h ago';return Math.floor(df/86400)+'d ago';}
+function fd(s){if(!s)return'-';return new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function pcolor(p){if(p>=80)return'#22c55e';if(p>=50)return'#3b82f6';if(p>=25)return'#f97316';return'#ef4444';}
+function sbadge(s){const m={DRAFT:'dmt',SUBMITTED:'din',UNDER_REVIEW:'dwn',APPROVED:'dok',REJECTED:'ddn',REVISION_REQUESTED:'dwn',COMPLETED:'dpr'};
+  return`<span class="bdg ${m[s]||'dmt'}">${(s||'').replace(/_/g,' ')}</span>`;}
+
+// NOTIFICATIONS
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#nbn'),d=document.getElementById('ndd');
+  if(b){d.classList.toggle('show');if(d.classList.contains('show'))loadNotifs();}
+  else if(!e.target.closest('#ndd'))d.classList.remove('show');
+});
+async function loadNotifs(){
+  const r=await GET('/notifications');const l=r?.data||[];
+  const el=document.getElementById('nlist');
+  if(!l.length){el.innerHTML='<div class="empty">No notifications</div>';return;}
+  el.innerHTML=l.slice(0,12).map(n=>`<div class="nit"><div class="nio">🔔</div>
+    <div><div class="ntt">${n.title}</div><div class="ntm">${n.message}</div>
+    <div class="ntme">${ta(n.createdAt)}</div></div></div>`).join('');
+}
+async function markRead(){await PATCH('/notifications/read-all');document.getElementById('nct').style.display='none';loadNotifs();}
+async function loadNC(){
+  const r=await GET('/notifications/unread-count');const c=r?.data?.count||0;
+  const el=document.getElementById('nct');el.style.display=c>0?'flex':'none';if(c>0)el.textContent=c;
+}
+
+// ALL PROJECTS DATA
+let _allProjects=[];
+let _filtered=[];
+
+async function loadAllProjects(){
+  // Load schools → departments → projects for each dept
+  const sr=await GET('/schools/public');
+  const schools=sr?.data||[];
+
+  // Fill dept filter
+  const dsel=document.getElementById('f-dept');
+  for(const sc of schools){
+    const dr=await GET(`/departments/public/${sc.id}`);
+    (dr?.data||[]).forEach(d=>{
+      const o=document.createElement('option');
+      o.value=d.id;o.textContent=d.name;dsel.appendChild(o);
+    });
+  }
+
+  // Load all projects
+  _allProjects=[];
+  for(const sc of schools){
+    const dr=await GET(`/departments/public/${sc.id}`);
+    for(const dept of (dr?.data||[])){
+      const pr=await GET(`/projects/department/${dept.id}`);
+      (pr?.data||[]).forEach(p=>_allProjects.push({
+        ...p,
+        deptName:dept.name,
+        schoolName:sc.name
+      }));
+    }
+  }
+
+  _filtered=[..._allProjects];
+  updateStats();
+  renderProjects();
+}
+
+function updateStats(){
+  document.getElementById('count-total').textContent=_allProjects.length;
+  document.getElementById('count-approved').textContent=_allProjects.filter(p=>p.status==='APPROVED').length;
+  document.getElementById('count-submitted').textContent=_allProjects.filter(p=>p.status==='SUBMITTED'||p.status==='UNDER_REVIEW').length;
+  document.getElementById('count-showing').textContent=_filtered.length;
+}
+
+function filterProjects(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  const dept=document.getElementById('f-dept').value;
+  const status=document.getElementById('f-status').value;
+  const domain=document.getElementById('f-domain').value;
+
+  _filtered=_allProjects.filter(p=>{
+    const matchQ=!q||
+      (p.title||'').toLowerCase().includes(q)||
+      (p.technology||'').toLowerCase().includes(q)||
+      (p.domain||'').toLowerCase().includes(q)||
+      (p.team?.name||'').toLowerCase().includes(q)||
+      (p.facultyGuide?.name||'').toLowerCase().includes(q)||
+      (p.team?.members||[]).some(m=>(m.user?.name||'').toLowerCase().includes(q))||
+      (p.team?.leader?.name||'').toLowerCase().includes(q);
+    const matchDept=!dept||(p.team?.section?.department?.id==dept)||(p.deptName&&_allProjects.find(x=>x.id===p.id)?.deptId==dept);
+    const matchStatus=!status||p.status===status;
+    const matchDomain=!domain||(p.domain||'').toLowerCase().includes(domain.toLowerCase());
+    return matchQ&&matchDept&&matchStatus&&matchDomain;
+  });
+  document.getElementById('count-showing').textContent=_filtered.length;
+  renderProjects();
+}
+
+function clearFilters(){
+  document.getElementById('q').value='';
+  document.getElementById('f-dept').value='';
+  document.getElementById('f-status').value='';
+  document.getElementById('f-domain').value='';
+  _filtered=[..._allProjects];
+  document.getElementById('count-showing').textContent=_filtered.length;
+  renderProjects();
+}
+
+function renderProjects(){
+  const el=document.getElementById('proj-grid');
+  if(!_filtered.length){
+    el.innerHTML='<div class="empty" style="grid-column:1/-1">No projects found matching your search 🔍</div>';
+    return;
+  }
+  el.innerHTML=_filtered.map(p=>{
+    const members=p.team?.members||[];
+    const techTags=(p.technology||'').split(',').slice(0,3).filter(Boolean);
+    return`<div class="proj-card" onclick="openProject(${p.id})">
+      <div class="fxb" style="margin-bottom:.5rem">
+        ${sbadge(p.status)}
+        <span style="font-size:.72rem;color:var(--sb)">${p.deptName||''}</span>
+      </div>
+      <div class="proj-title">${p.title}</div>
+      <div class="proj-meta">
+        👥 ${p.team?.name||'-'} &nbsp;·&nbsp;
+        👨‍🏫 ${p.facultyGuide?.name||'No guide'} &nbsp;·&nbsp;
+        📅 ${fd(p.deadline)}
+      </div>
+      ${p.domain?`<div class="proj-tags"><span class="tag domain">📌 ${p.domain}</span></div>`:''}
+      <div class="proj-tags">
+        ${techTags.map(t=>`<span class="tag tech">${t.trim()}</span>`).join('')}
+      </div>
+      <div style="margin-bottom:.5rem">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.25rem">
+          <span style="font-size:.72rem;color:var(--sb)">Progress</span>
+          <span style="font-size:.72rem;font-weight:700">${p.progressPercentage||0}%</span>
+        </div>
+        <div class="prog"><div class="progb" style="width:${p.progressPercentage||0}%;background:${pcolor(p.progressPercentage||0)}"></div></div>
+      </div>
+      <div class="proj-team">
+        <div style="display:flex">
+          ${members.slice(0,4).map(m=>`<div class="mem-av" style="margin-left:-6px;border:2px solid var(--bg)" title="${m.user?.name||''}">${(m.user?.name||'?')[0].toUpperCase()}</div>`).join('')}
+          ${members.length>4?`<div class="mem-av" style="margin-left:-6px;border:2px solid var(--bg);background:var(--sb)">+${members.length-4}</div>`:''}
+        </div>
+        <span style="font-size:.75rem;color:var(--sb);margin-left:.5rem">${members.length} member${members.length!==1?'s':''}</span>
+        <span style="margin-left:auto;font-size:.72rem;color:var(--sb)">${ta(p.updatedAt)}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// PROJECT DETAIL MODAL
+async function openProject(id){
+  document.getElementById('proj-modal').classList.add('show');
+  document.getElementById('modal-body').innerHTML='<div style="height:200px;display:flex;align-items:center;justify-content:center"><div class="spin"></div></div>';
+
+  const r=await GET(`/projects/${id}`);const p=r?.data;
+  if(!p){document.getElementById('modal-body').innerHTML='<div style="color:var(--d);text-align:center;padding:2rem">Failed to load project</div>';return;}
+
+  document.getElementById('modal-title').textContent=p.title;
+
+  // Load files
+  const fr=await GET(`/files/project/${id}`);
+  const files=fr?.data||[];
+
+  const fileIcons={PDF_REPORT:'📄',PRESENTATION:'📊',SOURCE_CODE:'💻',IMAGE:'🖼️',VIDEO:'🎬',DOCUMENTATION:'📝',RESEARCH_PAPER:'📃',CERTIFICATE:'🏆',OTHER:'📎'};
+  const members=p.team?.members||[];
+
+  document.getElementById('modal-body').innerHTML=`
+    <!-- STATUS + TAGS -->
+    <div style="display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin-bottom:1.25rem">
+      ${sbadge(p.status)}
+      ${p.domain?`<span class="tag domain">📌 ${p.domain}</span>`:''}
+      ${(p.technology||'').split(',').filter(Boolean).map(t=>`<span class="tag tech">${t.trim()}</span>`).join('')}
+    </div>
+
+    <!-- DESCRIPTION -->
+    ${p.description?`<div style="color:var(--mt);font-size:.88rem;line-height:1.65;margin-bottom:1.25rem;padding:.85rem;background:var(--g);border-radius:10px">${p.description}</div>`:''}
+
+    <!-- PROGRESS -->
+    <div class="sec-title">📊 Project Progress</div>
+    <div style="margin-bottom:1.25rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.4rem">
+        <span style="font-size:.82rem;color:var(--sb)">Overall Completion</span>
+        <strong style="color:${pcolor(p.progressPercentage||0)}">${p.progressPercentage||0}%</strong>
+      </div>
+      <div class="prog" style="height:10px"><div class="progb" style="width:${p.progressPercentage||0}%;background:${pcolor(p.progressPercentage||0)}"></div></div>
+    </div>
+
+    <!-- PROJECT INFO -->
+    <div class="sec-title">📋 Project Information</div>
+    <div class="info-grid">
+      <div class="info-item"><label>Team</label><div>${p.team?.name||'-'}</div></div>
+      <div class="info-item"><label>Faculty Guide</label><div>${p.facultyGuide?.name||'Not assigned'}</div></div>
+      <div class="info-item"><label>Department</label><div>${p.team?.section?.department?.name||'-'}</div></div>
+      <div class="info-item"><label>Section</label><div>${p.team?.section?.name||'-'} ${p.team?.section?.academicYear?'('+p.team.section.academicYear+')':''}</div></div>
+      <div class="info-item"><label>Deadline</label><div>${fd(p.deadline)}</div></div>
+      <div class="info-item"><label>Submitted</label><div>${p.submittedAt?fd(p.submittedAt):'Not submitted'}</div></div>
+    </div>
+
+    <!-- REMARKS -->
+    ${p.remarks?`<div style="background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);border-radius:10px;padding:.85rem;margin-bottom:1.25rem">
+      <div style="font-size:.73rem;font-weight:700;color:#60a5fa;margin-bottom:.3rem">💬 Faculty Remarks</div>
+      <div style="font-size:.88rem;color:var(--mt)">${p.remarks}</div>
+    </div>`:''}
+
+    <!-- TEAM MEMBERS -->
+    <div class="sec-title">👥 Team Members (${members.length})</div>
+    <div style="margin-bottom:1.25rem">
+      ${members.map(m=>`
+        <div class="mem-row">
+          <div class="av" style="width:34px;height:34px;font-size:.82rem">${(m.user?.name||'?')[0].toUpperCase()}</div>
+          <div style="flex:1">
+            <div style="font-size:.88rem;font-weight:600">${m.user?.name||'-'}</div>
+            <div style="font-size:.75rem;color:var(--sb)">${m.user?.rollNumber||''} ${m.user?.email?'· '+m.user.email:''}</div>
+          </div>
+          <span class="bdg ${m.roleInTeam==='LEADER'?'dpr':'dmt'}">${m.roleInTeam||'Member'}</span>
+        </div>`).join('')}
+    </div>
+
+    <!-- FILES -->
+    <div class="sec-title">📎 Uploaded Files (${files.length})</div>
+    ${files.length?files.map(f=>`
+      <div class="file-item">
+        <span class="file-icon">${fileIcons[f.fileType]||'📎'}</span>
+        <div style="flex:1">
+          <div style="font-size:.88rem;font-weight:600">${f.originalName}</div>
+          <div style="font-size:.73rem;color:var(--sb)">${(f.fileType||'').replace(/_/g,' ')} ${f.description?'· '+f.description:''} · ${ta(f.uploadedAt)}</div>
+        </div>
+        <a href="${BASE}/files/download/${f.filePath}" target="_blank" class="btn bss bsm">⬇ Download</a>
+      </div>`).join(''):'<div style="color:var(--sb);font-size:.85rem;padding:.5rem">No files uploaded yet</div>'}
+
+    <!-- REVIEW ACTIONS (for faculty/hod) -->
+    ${(_u?.role==='FACULTY'||_u?.role==='HOD'||_u?.role==='SUPER_ADMIN')&&(p.status==='SUBMITTED'||p.status==='UNDER_REVIEW')?`
+    <div class="sec-title" style="margin-top:1.25rem">⚡ Review Actions</div>
+    <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+      <button class="btn bok" onclick="reviewProject(${p.id},'APPROVE')">✅ Approve</button>
+      <button class="btn" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:#60a5fa" onclick="reviewProject(${p.id},'REQUEST_REVISION')">🔄 Request Revision</button>
+      <button class="btn bdn" onclick="reviewProject(${p.id},'REJECT')">❌ Reject</button>
+    </div>`:''}
+  `;
+}
+
+async function reviewProject(id,action){
+  const remarks=action!=='APPROVE'?prompt('Enter remarks:'):'';
+  const r=await PATCH(`/projects/${id}/review`,{action,remarks});
+  if(r?.data||r?.success){
+    toast('Review submitted!','s');
+    closeModal();
+    loadAllProjects();
+  }
+}
+
+function closeModal(){document.getElementById('proj-modal').classList.remove('show');}
+document.getElementById('proj-modal').addEventListener('click',e=>{if(e.target===document.getElementById('proj-modal'))closeModal();});
+
+document.addEventListener('DOMContentLoaded',()=>{
+  loadAllProjects();
+  loadNC();
+});
+</script>
+</body>
+</html>

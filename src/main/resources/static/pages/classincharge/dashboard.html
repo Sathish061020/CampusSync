@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Incharge Dashboard — CampusSync</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--p:#6366f1;--pd:#4f46e5;--pl:#818cf8;--sec:#14b8a6;--d:#ef4444;--ok:#22c55e;--w:#f97316;--inf:#3b82f6;--bg:#0f0f1a;--c:rgba(255,255,255,.04);--c2:rgba(255,255,255,.07);--g:rgba(255,255,255,.05);--inp:rgba(255,255,255,.07);--tx:#f1f5f9;--mt:#94a3b8;--sb:#64748b;--br:rgba(255,255,255,.09);}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(99,102,241,.12) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(20,184,166,.08) 0%,transparent 50%);pointer-events:none;z-index:0;}
+aside{position:fixed;top:0;left:0;width:260px;height:100vh;background:rgba(15,15,26,.97);backdrop-filter:blur(20px);border-right:1px solid var(--br);display:flex;flex-direction:column;z-index:1000;overflow-y:auto;}
+.sbl{display:flex;align-items:center;gap:.75rem;padding:1.2rem 1rem;border-bottom:1px solid var(--br);}
+.lbx{width:36px;height:36px;background:linear-gradient(135deg,var(--p),var(--sec));border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;color:#fff;}
+.lnm{font-weight:700;font-size:.95rem;}.lsb{font-size:.65rem;color:var(--sb);}
+nav{flex:1;padding:.65rem;}
+.nl{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--sb);padding:.6rem .7rem .2rem;}
+a.ni{display:flex;align-items:center;gap:.6rem;padding:.52rem .7rem;border-radius:8px;cursor:pointer;color:var(--mt);font-size:.82rem;font-weight:500;transition:all .2s;margin-bottom:2px;text-decoration:none;}
+a.ni:hover{background:var(--g);color:var(--tx);}
+a.ni.on{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.sft{padding:.8rem;border-top:1px solid var(--br);}
+.sfu{display:flex;align-items:center;gap:.6rem;padding:.4rem;border-radius:8px;margin-bottom:.5rem;}
+.av{border-radius:50%;background:linear-gradient(135deg,var(--p),var(--sec));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;flex-shrink:0;width:32px;height:32px;font-size:.78rem;}
+.un{font-size:.78rem;font-weight:600;}.ur{font-size:.65rem;color:var(--sb);}
+.main{margin-left:260px;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1;}
+.tbar{position:sticky;top:0;height:64px;background:rgba(15,15,26,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--br);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;z-index:900;}
+.tbt{font-size:1.05rem;font-weight:600;flex:1;}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--br);background:var(--g);color:var(--mt);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;font-size:1rem;}
+.ib:hover{background:var(--c2);color:var(--tx);}
+.nbc{position:absolute;top:-4px;right:-4px;background:var(--d);color:#fff;width:16px;height:16px;border-radius:50%;font-size:.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.ct{flex:1;padding:1.5rem;}
+.ph{margin-bottom:1.5rem;}.ph h1{font-size:1.5rem;font-weight:700;}.ph p{color:var(--mt);font-size:.85rem;margin-top:.2rem;}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.sc{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.1rem;transition:all .2s;position:relative;overflow:hidden;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.sc.c1::before{background:linear-gradient(90deg,var(--p),var(--pl));}
+.sc.c2::before{background:linear-gradient(90deg,var(--ok),#4ade80);}
+.sc.c3::before{background:linear-gradient(90deg,var(--w),#fbbf24);}
+.sc.c4::before{background:linear-gradient(90deg,var(--inf),#60a5fa);}
+.sc.c5::before{background:linear-gradient(90deg,var(--sec),#2dd4bf);}
+.sc.c6::before{background:linear-gradient(90deg,var(--d),#f87171);}
+.sc:hover{transform:translateY(-2px);}
+.si{position:absolute;top:.9rem;right:.9rem;font-size:1.5rem;opacity:.14;}
+.sl{font-size:.68rem;color:var(--sb);font-weight:600;text-transform:uppercase;letter-spacing:.05em;}
+.sv{font-size:1.85rem;font-weight:800;margin:.2rem 0;}
+.card{background:var(--c);border:1px solid var(--br);border-radius:14px;padding:1.2rem;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.mt2{margin-top:1.2rem;}
+.fxb{display:flex;align-items:center;justify-content:space-between;}
+.fx{display:flex;align-items:center;}.gap1{gap:.5rem;}
+.ct2{font-weight:600;font-size:.95rem;}
+.prog{height:6px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;}
+.progb{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--p),var(--pl));transition:width .6s;}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .85rem;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;border:none;outline:none;text-decoration:none;font-family:'Inter',sans-serif;}
+.bsm{padding:.28rem .6rem;font-size:.73rem;}
+.bp{background:var(--p);color:#fff;}.bp:hover{background:var(--pd);}
+.bss{background:var(--g);border:1px solid var(--br);color:var(--tx);}.bss:hover{background:var(--c2);}
+.wf{width:100%;justify-content:center;}
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:.65rem;font-weight:700;text-transform:uppercase;}
+.dok{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.2);}
+.dwn{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.2);}
+.ddn{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.2);}
+.din{background:rgba(59,130,246,.15);color:#60a5fa;border:1px solid rgba(59,130,246,.2);}
+.dmt{background:rgba(100,116,139,.15);color:var(--mt);border:1px solid rgba(100,116,139,.2);}
+.dpr{background:rgba(99,102,241,.15);color:var(--pl);border:1px solid rgba(99,102,241,.2);}
+.tbl{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{padding:.6rem .85rem;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--sb);background:rgba(255,255,255,.02);border-bottom:1px solid var(--br);text-align:left;}
+tbody tr{border-bottom:1px solid rgba(255,255,255,.04);transition:all .2s;}
+tbody tr:hover{background:rgba(255,255,255,.03);}
+tbody tr:last-child{border-bottom:none;}
+tbody td{padding:.72rem .85rem;font-size:.83rem;color:var(--mt);}
+tbody td strong{color:var(--tx);}
+.ndd{position:absolute;top:44px;right:0;width:320px;background:#1a1a2e;border:1px solid var(--br);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:1500;display:none;max-height:420px;overflow-y:auto;}
+.ndd.show{display:block;}
+.nhd{display:flex;align-items:center;padding:.85rem 1rem;border-bottom:1px solid var(--br);font-weight:700;font-size:.88rem;}
+.nit{display:flex;gap:.6rem;padding:.75rem 1rem;border-bottom:1px solid rgba(255,255,255,.04);}
+.nio{width:32px;height:32px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(99,102,241,.15);color:var(--pl);}
+.ntt{font-size:.78rem;font-weight:600;color:var(--tx);}.ntm{font-size:.73rem;color:var(--mt);}
+.ntme{font-size:.67rem;color:var(--sb);margin-top:2px;}
+#toasts{position:fixed;bottom:1.25rem;right:1.25rem;z-index:9999;display:flex;flex-direction:column;gap:.45rem;}
+.toast{background:#1c1c2e;border:1px solid var(--br);border-radius:10px;padding:.78rem .95rem;display:flex;align-items:center;gap:.6rem;min-width:255px;max-width:350px;font-size:.83rem;box-shadow:0 8px 30px rgba(0,0,0,.55);animation:tin .3s ease;}
+.toast.s{border-left:3px solid var(--ok);}.toast.e{border-left:3px solid var(--d);}.toast.w{border-left:3px solid var(--w);}.toast.i{border-left:3px solid var(--p);}
+.tcl{cursor:pointer;color:var(--sb);margin-left:auto;}
+@keyframes tin{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+.spin{width:28px;height:28px;border:3px solid rgba(99,102,241,.2);border-top-color:var(--p);border-radius:50%;animation:sp .7s linear infinite;margin:auto;}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{color:var(--sb);text-align:center;padding:1.5rem;font-size:.83rem;}
+.stu-card{display:flex;align-items:center;gap:.75rem;padding:.65rem;background:var(--g);border-radius:10px;margin-bottom:.5rem;border:1px solid var(--br);}
+@media(max-width:900px){aside{transform:translateX(-100%);}.main{margin-left:0;}.g2{grid-template-columns:1fr;}.sg{grid-template-columns:repeat(2,1fr);}}
+</style>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="sbl">
+    <div class="lbx">CS</div>
+    <div><div class="lnm">CampusSync</div><div class="lsb">Class Incharge</div></div>
+  </div>
+  <nav>
+    <div class="nl">Overview</div>
+    <a href="/pages/project_search.html" class="ni">
+  🔍 Search Projects
+</a>
+    <a href="#" class="ni on" onclick="showTab('dash',this)">🏠 Dashboard</a>
+    <a href="#" class="ni" onclick="showTab('students',this)">🎓 Students</a>
+    <a href="#" class="ni" onclick="showTab('teams',this)">👥 Teams</a>
+    <a href="#" class="ni" onclick="showTab('projects',this)">📁 Projects</a>
+    <a href="#" class="ni" onclick="showTab('analytics',this)">📊 Analytics</a>
+  </nav>
+  <div class="sft">
+    <div class="sfu">
+      <div class="av" id="sav">C</div>
+      <div><div class="un" id="snm">Class Incharge</div><div class="ur">Class Incharge</div></div>
+    </div>
+    <button class="btn bss wf" style="font-size:.76rem;padding:.36rem;" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="tbar">
+    <button class="ib" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="tbt" id="pgt">Class Incharge Dashboard</div>
+    <div class="fx gap1">
+      <div style="position:relative">
+        <button class="ib" id="nbn">🔔<span class="nbc" id="nct" style="display:none">0</span></button>
+        <div class="ndd" id="ndd">
+          <div class="nhd">Notifications<button class="btn bss bsm" style="margin-left:auto;font-size:.67rem" onclick="markRead()">Mark all read</button></div>
+          <div id="nlist"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ct">
+
+    <!-- DASHBOARD -->
+    <div id="tab-dash">
+      <div class="ph">
+        <h1>📋 Section Overview</h1>
+        <p id="sec-name">Loading section…</p>
+      </div>
+      <div class="sg">
+        <div class="sc c1"><span class="si">🎓</span><div class="sl">Total Students</div><div class="sv" id="s1">—</div></div>
+        <div class="sc c2"><span class="si">👥</span><div class="sl">Total Teams</div><div class="sv" id="s2">—</div></div>
+        <div class="sc c3"><span class="si">📁</span><div class="sl">Projects</div><div class="sv" id="s3">—</div></div>
+        <div class="sc c4"><span class="si">✅</span><div class="sl">Approved</div><div class="sv" id="s4">—</div></div>
+        <div class="sc c5"><span class="si">📊</span><div class="sl">Avg Progress</div><div class="sv" id="s5">—</div></div>
+        <div class="sc c6"><span class="si">⏳</span><div class="sl">Submitted</div><div class="sv" id="s6">—</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="ct2" style="margin-bottom:1rem">📊 Project Status</div>
+          <canvas id="ch1" height="200"></canvas>
+        </div>
+        <div class="card">
+          <div class="fxb" style="margin-bottom:1rem">
+            <div class="ct2">📁 Project Progress</div>
+          </div>
+          <div id="proj-progress"><div class="fx" style="height:80px;justify-content:center"><div class="spin"></div></div></div>
+        </div>
+      </div>
+      <div class="card mt2">
+        <div class="fxb" style="margin-bottom:1rem">
+          <div class="ct2">🎓 Recent Students</div>
+          <button class="btn bss bsm" onclick="showTab('students')">View All →</button>
+        </div>
+        <div id="recent-students"><div class="fx" style="height:60px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- STUDENTS TAB -->
+    <div id="tab-students" style="display:none">
+      <div class="ph"><h1>🎓 Students</h1><p>All students in your section</p></div>
+      <div class="card">
+        <div class="fxb" style="margin-bottom:1rem">
+          <div class="ct2">Student List</div>
+          <input id="search-stu" class="fc" style="width:220px" placeholder="🔍 Search student…" oninput="filterStudents()">
+        </div>
+        <div id="stu-tbl"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- TEAMS TAB -->
+    <div id="tab-teams" style="display:none">
+      <div class="ph"><h1>👥 Teams</h1><p>All teams in your section</p></div>
+      <div class="card"><div id="teams-tbl"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div></div>
+    </div>
+
+    <!-- PROJECTS TAB -->
+    <div id="tab-projects" style="display:none">
+      <div class="ph"><h1>📁 Projects</h1><p>All project submissions in your section</p></div>
+      <div class="card">
+        <div class="fxb" style="margin-bottom:1rem">
+          <div class="ct2">All Projects</div>
+          <select id="status-filter" class="fc" style="width:175px" onchange="loadProjectsTab()">
+            <option value="">All Status</option>
+            <option value="DRAFT">Draft</option>
+            <option value="SUBMITTED">Submitted</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED">Rejected</option>
+            <option value="COMPLETED">Completed</option>
+          </select>
+        </div>
+        <div id="proj-tbl"><div class="fx" style="height:100px;justify-content:center"><div class="spin"></div></div></div>
+      </div>
+    </div>
+
+    <!-- ANALYTICS TAB -->
+    <div id="tab-analytics" style="display:none">
+      <div class="ph"><h1>📊 Section Analytics</h1><p>Detailed statistics for your section</p></div>
+      <div class="sg">
+        <div class="sc c1"><span class="si">🎓</span><div class="sl">Students</div><div class="sv" id="a1">—</div></div>
+        <div class="sc c2"><span class="si">👥</span><div class="sl">Teams</div><div class="sv" id="a2">—</div></div>
+        <div class="sc c3"><span class="si">📁</span><div class="sl">Projects</div><div class="sv" id="a3">—</div></div>
+        <div class="sc c4"><span class="si">✅</span><div class="sl">Approved</div><div class="sv" id="a4">—</div></div>
+        <div class="sc c5"><span class="si">📊</span><div class="sl">Avg Progress</div><div class="sv" id="a5">—</div></div>
+        <div class="sc c6"><span class="si">👥</span><div class="sl">Teams w/ Guide</div><div class="sv" id="a6">—</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ct2" style="margin-bottom:1rem">Project Distribution</div><canvas id="ch2" height="220"></canvas></div>
+        <div class="card">
+          <div class="ct2" style="margin-bottom:1rem">Team Progress Tracker</div>
+          <div id="team-progress"><div class="empty">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toasts"></div>
+<script>
+const BASE='/api'; // relative path, works locally and hosted
+const _u=JSON.parse(localStorage.getItem('cs_user')||'null');
+const _tk=localStorage.getItem('cs_token');
+if(!_tk||!_u||_u.role!=='CLASS_INCHARGE'){location.href='/index.html';}
+document.getElementById('snm').textContent=_u?.name||'Class Incharge';
+document.getElementById('sav').textContent=(_u?.name||'C')[0].toUpperCase();
+
+async function api(m,u,b){
+  try{const r=await fetch(BASE+u,{method:m,headers:{'Content-Type':'application/json','Authorization':'Bearer '+_tk},body:b?JSON.stringify(b):undefined});
+    const j=await r.json();if(!r.ok){toast(j.message||'Error','e');return null;}return j;}
+  catch(e){toast('Server error','e');return null;}
+}
+const GET=u=>api('GET',u);
+const PATCH=(u,b)=>api('PATCH',u,b);
+
+function toast(msg,t='i',ms=4000){
+  const c=document.getElementById('toasts');const ic={s:'✅',e:'❌',w:'⚠️',i:'ℹ️'};
+  const d=document.createElement('div');d.className='toast '+t;
+  d.innerHTML=`<span>${ic[t]}</span><span style="flex:1">${msg}</span><span class="tcl" onclick="this.parentElement.remove()">✕</span>`;
+  c.appendChild(d);setTimeout(()=>d.remove(),ms);
+}
+function ta(s){if(!s)return'-';const d=new Date(s),n=new Date(),df=Math.floor((n-d)/1000);
+  if(df<60)return'just now';if(df<3600)return Math.floor(df/60)+'m ago';
+  if(df<86400)return Math.floor(df/3600)+'h ago';return Math.floor(df/86400)+'d ago';}
+function fd(s){if(!s)return'-';return new Date(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});}
+function pcolor(p){if(p>=80)return'#22c55e';if(p>=50)return'#3b82f6';if(p>=25)return'#f97316';return'#ef4444';}
+function sbadge(s){const m={DRAFT:'dmt',SUBMITTED:'din',UNDER_REVIEW:'dwn',APPROVED:'dok',REJECTED:'ddn',REVISION_REQUESTED:'dwn',COMPLETED:'dpr'};
+  return`<span class="bdg ${m[s]||'dmt'}">${(s||'').replace(/_/g,' ')}</span>`;}
+
+function showTab(n,el){
+  ['dash','students','teams','projects','analytics'].forEach(t=>
+    document.getElementById('tab-'+t).style.display=t===n?'block':'none');
+  document.querySelectorAll('.ni').forEach(i=>i.classList.remove('on'));
+  if(el)el.classList.add('on');
+  const titles={dash:'Class Incharge Dashboard',students:'Students',teams:'Teams',projects:'Projects',analytics:'Analytics'};
+  document.getElementById('pgt').textContent=titles[n];
+  if(n==='students')loadStudentsTab();
+  if(n==='teams')loadTeamsTab();
+  if(n==='projects')loadProjectsTab();
+  if(n==='analytics')loadAnalyticsTab();
+}
+function doLogout(){localStorage.clear();location.href='/index.html';}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#nbn'),d=document.getElementById('ndd');
+  if(b){d.classList.toggle('show');if(d.classList.contains('show'))loadNotifs();}
+  else if(!e.target.closest('#ndd'))d.classList.remove('show');
+});
+async function loadNotifs(){
+  const r=await GET('/notifications');const l=r?.data||[];
+  const el=document.getElementById('nlist');
+  if(!l.length){el.innerHTML='<div class="empty">No notifications</div>';return;}
+  el.innerHTML=l.slice(0,12).map(n=>`<div class="nit"><div class="nio">🔔</div>
+    <div><div class="ntt">${n.title}</div><div class="ntm">${n.message}</div>
+    <div class="ntme">${ta(n.createdAt)}</div></div></div>`).join('');
+}
+async function markRead(){await PATCH('/notifications/read-all');document.getElementById('nct').style.display='none';loadNotifs();toast('Marked as read','s');}
+async function loadNC(){
+  const r=await GET('/notifications/unread-count');const c=r?.data?.count||0;
+  const el=document.getElementById('nct');el.style.display=c>0?'flex':'none';if(c>0)el.textContent=c;
+}
+
+let _sectionId=null,_allStudents=[],_allProjects=[];
+
+async function loadDash(){
+  const ur=await GET('/users/me');const u=ur?.data;
+  if(u?.section){
+    _sectionId=u.section.id;
+    document.getElementById('sec-name').textContent=
+      `${u.section.name} — ${u.department?.name||''} (${u.section.academicYear||''})`;
+  }
+  if(!_sectionId){
+    document.getElementById('sec-name').textContent='No section assigned. Contact admin.';
+    return;
+  }
+
+  const [pr,tr]=await Promise.all([
+    GET(`/projects/section/${_sectionId}`),
+    GET(`/teams/section/${_sectionId}`)
+  ]);
+
+  _allProjects=pr?.data||[];
+  const teams=tr?.data||[];
+
+  // Count students from teams
+  const studentSet=new Set();
+  teams.forEach(t=>(t.members||[]).forEach(m=>studentSet.add(m.user?.id)));
+
+  const approved=_allProjects.filter(p=>p.status==='APPROVED').length;
+  const submitted=_allProjects.filter(p=>p.status==='SUBMITTED'||p.status==='UNDER_REVIEW').length;
+  const avgProg=_allProjects.length?
+    Math.round(_allProjects.reduce((s,p)=>s+(p.progressPercentage||0),0)/_allProjects.length):0;
+
+  document.getElementById('s1').textContent=studentSet.size||'—';
+  document.getElementById('s2').textContent=teams.length;
+  document.getElementById('s3').textContent=_allProjects.length;
+  document.getElementById('s4').textContent=approved;
+  document.getElementById('s5').textContent=avgProg+'%';
+  document.getElementById('s6').textContent=submitted;
+
+  // Chart
+  const draft=_allProjects.filter(p=>p.status==='DRAFT').length;
+  const rejected=_allProjects.filter(p=>p.status==='REJECTED').length;
+  new Chart(document.getElementById('ch1'),{type:'doughnut',data:{
+    labels:['Approved','Submitted','Draft','Rejected'],
+    datasets:[{data:[approved,submitted,draft,rejected],
+      backgroundColor:['#22c55e','#3b82f6','#64748b','#ef4444'],borderWidth:0}]
+  },options:{responsive:true,plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}}});
+
+  // Project progress list
+  const ppel=document.getElementById('proj-progress');
+  if(!_allProjects.length){ppel.innerHTML='<div class="empty">No projects yet</div>';}
+  else{ppel.innerHTML=_allProjects.slice(0,6).map(p=>`
+    <div style="margin-bottom:.85rem">
+      <div style="display:flex;justify-content:space-between;margin-bottom:.3rem">
+        <span style="font-size:.82rem;font-weight:600">${p.title}</span>
+        <span style="font-size:.75rem;color:var(--sb)">${p.progressPercentage||0}%</span>
+      </div>
+      <div class="prog"><div class="progb" style="width:${p.progressPercentage||0}%;background:${pcolor(p.progressPercentage||0)}"></div></div>
+      <div style="display:flex;justify-content:space-between;margin-top:.2rem">
+        <span style="font-size:.72rem;color:var(--sb)">Team: ${p.team?.name||'-'}</span>
+        ${sbadge(p.status)}
+      </div>
+    </div>`).join('');}
+
+  // Recent students
+  const rsel=document.getElementById('recent-students');
+  const members=[];
+  teams.forEach(t=>(t.members||[]).forEach(m=>{if(!members.find(x=>x.user?.id===m.user?.id))members.push(m);}));
+  if(!members.length){rsel.innerHTML='<div class="empty">No students yet</div>';}
+  else{rsel.innerHTML=members.slice(0,5).map(m=>`
+    <div class="stu-card">
+      <div class="av" style="width:30px;height:30px;font-size:.75rem">${(m.user?.name||'?')[0].toUpperCase()}</div>
+      <div style="flex:1">
+        <div style="font-size:.85rem;font-weight:600">${m.user?.name||'-'}</div>
+        <div style="font-size:.73rem;color:var(--sb)">${m.user?.rollNumber||m.user?.email||''}</div>
+      </div>
+      <span class="bdg dmt">Student</span>
+    </div>`).join('');}
+}
+
+async function loadStudentsTab(){
+  if(!_sectionId)return;
+  const tr=await GET(`/teams/section/${_sectionId}`);
+  const teams=tr?.data||[];
+  _allStudents=[];
+  teams.forEach(t=>(t.members||[]).forEach(m=>{
+    if(!_allStudents.find(x=>x.id===m.user?.id))
+      _allStudents.push({...m.user,teamName:t.name,roleInTeam:m.roleInTeam});
+  }));
+  renderStudents(_allStudents);
+}
+
+function renderStudents(list){
+  const el=document.getElementById('stu-tbl');
+  if(!list.length){el.innerHTML='<div class="empty">No students found</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr>
+    <th>Name</th><th>Roll No</th><th>Email</th><th>Team</th><th>Role</th><th>Skills</th>
+  </tr></thead><tbody>
+  ${list.map(s=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:.6rem">
+      <div class="av" style="width:28px;height:28px;font-size:.72rem;flex-shrink:0">${(s.name||'?')[0].toUpperCase()}</div>
+      <strong>${s.name||'-'}</strong>
+    </div></td>
+    <td>${s.rollNumber||'-'}</td>
+    <td>${s.email||'-'}</td>
+    <td>${s.teamName||'-'}</td>
+    <td><span class="bdg ${s.roleInTeam==='LEADER'?'dpr':'dmt'}">${s.roleInTeam||'Member'}</span></td>
+    <td><span style="font-size:.78rem;color:var(--mt)">${s.skills||'-'}</span></td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+function filterStudents(){
+  const q=document.getElementById('search-stu').value.toLowerCase();
+  const filtered=_allStudents.filter(s=>
+    (s.name||'').toLowerCase().includes(q)||
+    (s.rollNumber||'').toLowerCase().includes(q)||
+    (s.email||'').toLowerCase().includes(q)
+  );
+  renderStudents(filtered);
+}
+
+async function loadTeamsTab(){
+  if(!_sectionId)return;
+  const tr=await GET(`/teams/section/${_sectionId}`);
+  const teams=tr?.data||[];
+  const el=document.getElementById('teams-tbl');
+  if(!teams.length){el.innerHTML='<div class="empty">No teams in this section yet</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr>
+    <th>Team Name</th><th>Leader</th><th>Members</th><th>Faculty Guide</th><th>Invite Code</th><th>Project</th><th>Status</th>
+  </tr></thead><tbody>
+  ${teams.map(t=>{const p=t.project;return`<tr>
+    <td><strong>${t.name}</strong></td>
+    <td>${t.leader?.name||'-'}</td>
+    <td>${t.members?.length||1}</td>
+    <td>${t.facultyGuide?.name||'<span style="color:var(--d)">Not assigned</span>'}</td>
+    <td><span style="font-family:monospace;background:var(--g);padding:2px 6px;border-radius:4px;font-size:.8rem">${t.inviteCode||'-'}</span></td>
+    <td>${p?.title||'<span style="color:var(--sb)">No project</span>'}</td>
+    <td>${p?sbadge(p.status):'<span class="bdg dmt">—</span>'}</td>
+  </tr>`}).join('')}</tbody></table></div>`;
+}
+
+async function loadProjectsTab(){
+  if(!_sectionId)return;
+  const statusFilter=document.getElementById('status-filter')?.value||'';
+  const r=await GET(`/projects/section/${_sectionId}`);
+  let projs=r?.data||[];
+  if(statusFilter)projs=projs.filter(p=>p.status===statusFilter);
+  const el=document.getElementById('proj-tbl');
+  if(!projs.length){el.innerHTML='<div class="empty">No projects found</div>';return;}
+  el.innerHTML=`<div class="tbl"><table><thead><tr>
+    <th>Project</th><th>Team</th><th>Faculty Guide</th><th>Progress</th><th>Status</th><th>Deadline</th><th>Submitted</th>
+  </tr></thead><tbody>
+  ${projs.map(p=>`<tr>
+    <td>
+      <strong>${p.title}</strong>
+      <div style="font-size:.72rem;color:var(--sb)">${p.domain||''} ${p.technology?'· '+p.technology:''}</div>
+    </td>
+    <td>${p.team?.name||'-'}</td>
+    <td>${p.facultyGuide?.name||'<span style="color:var(--d)">None</span>'}</td>
+    <td>
+      <div style="display:flex;align-items:center;gap:.4rem">
+        <div class="prog" style="width:70px"><div class="progb" style="width:${p.progressPercentage||0}%;background:${pcolor(p.progressPercentage||0)}"></div></div>
+        <span style="font-size:.72rem">${p.progressPercentage||0}%</span>
+      </div>
+    </td>
+    <td>${sbadge(p.status)}</td>
+    <td>${fd(p.deadline)}</td>
+    <td>${p.submittedAt?ta(p.submittedAt):'<span style="color:var(--sb)">Not submitted</span>'}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+async function loadAnalyticsTab(){
+  if(!_sectionId)return;
+  const [pr,tr]=await Promise.all([
+    GET(`/projects/section/${_sectionId}`),
+    GET(`/teams/section/${_sectionId}`)
+  ]);
+  const projs=pr?.data||[];
+  const teams=tr?.data||[];
+  const studentSet=new Set();
+  teams.forEach(t=>(t.members||[]).forEach(m=>studentSet.add(m.user?.id)));
+  const approved=projs.filter(p=>p.status==='APPROVED').length;
+  const submitted=projs.filter(p=>p.status==='SUBMITTED').length;
+  const rejected=projs.filter(p=>p.status==='REJECTED').length;
+  const draft=projs.filter(p=>p.status==='DRAFT').length;
+  const avgProg=projs.length?Math.round(projs.reduce((s,p)=>s+(p.progressPercentage||0),0)/projs.length):0;
+  const withGuide=teams.filter(t=>t.facultyGuide).length;
+
+  document.getElementById('a1').textContent=studentSet.size||0;
+  document.getElementById('a2').textContent=teams.length;
+  document.getElementById('a3').textContent=projs.length;
+  document.getElementById('a4').textContent=approved;
+  document.getElementById('a5').textContent=avgProg+'%';
+  document.getElementById('a6').textContent=withGuide+'/'+teams.length;
+
+  new Chart(document.getElementById('ch2'),{type:'pie',data:{
+    labels:['Approved','Submitted','Draft','Rejected'],
+    datasets:[{data:[approved,submitted,draft,rejected],
+      backgroundColor:['#22c55e','#3b82f6','#64748b','#ef4444'],borderWidth:0}]
+  },options:{responsive:true,plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}}}});
+
+  // Team progress tracker
+  const tpel=document.getElementById('team-progress');
+  if(!teams.length){tpel.innerHTML='<div class="empty">No teams yet</div>';return;}
+  const projMap={};projs.forEach(p=>{if(p.team)projMap[p.team.id]=p;});
+  tpel.innerHTML=teams.map(t=>{const p=projMap[t.id];return`
+    <div style="margin-bottom:1rem">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.3rem">
+        <div>
+          <span style="font-size:.85rem;font-weight:600">${t.name}</span>
+          <span style="font-size:.72rem;color:var(--sb);margin-left:.5rem">${t.members?.length||1} members</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem">
+          ${p?sbadge(p.status):'<span class="bdg dmt">No Project</span>'}
+          <span style="font-size:.78rem;font-weight:700">${p?.progressPercentage||0}%</span>
+        </div>
+      </div>
+      <div class="prog">
+        <div class="progb" style="width:${p?.progressPercentage||0}%;background:${pcolor(p?.progressPercentage||0)}"></div>
+      </div>
+      <div style="font-size:.72rem;color:var(--sb);margin-top:.2rem">
+        Guide: ${t.facultyGuide?.name||'Not assigned'} · ${p?.title||'No project yet'}
+      </div>
+    </div>`}).join('');
+}
+
+document.addEventListener('DOMContentLoaded',()=>{loadDash();loadNC();});
+</script>
+</body>
+</html>
